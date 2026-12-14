@@ -25,7 +25,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/ButtonGenericBot"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
+        style="?attr/chessToggleButtonStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/bots_generic_computer" />

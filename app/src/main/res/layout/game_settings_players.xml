@@ -44,7 +44,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/ButtonPickBot"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="?attr/chessToggleButtonStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/compact_control_gap"
