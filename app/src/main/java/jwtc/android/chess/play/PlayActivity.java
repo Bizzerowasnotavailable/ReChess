@@ -37,6 +37,8 @@ import jwtc.android.chess.bots.BotCatalog;
 import jwtc.android.chess.bots.BotOpponent;
 import jwtc.android.chess.bots.BotProfile;
 import jwtc.android.chess.bots.BotStrength;
+import jwtc.android.chess.chesscom.BotsActivity;
+import jwtc.android.chess.chesscom.GameOverDialog;
 import jwtc.android.chess.constants.PieceSets;
 import jwtc.android.chess.engine.EngineApi;
 import jwtc.android.chess.engine.EngineEvaluation;
@@ -90,6 +92,7 @@ public class PlayActivity extends ChessBoardActivity
 
     private LocalClockApi localClock;
     private EngineSession engineSession;
+    private jwtc.chess.GameTree.Node gameOverNode;
     private boolean hintPending;
     private boolean enginePausedForHistory;
     private SearchLimit searchLimit = SearchLimit.millis(1000);
@@ -597,6 +600,7 @@ public class PlayActivity extends ChessBoardActivity
         textToSpeech.cancelRequestedSpeech();
 
         updateLastMove();
+        gameOverNode = gameApi.isEnded() ? gameApi.getCurrentNode() : null;
     }
 
     @Override
@@ -671,6 +675,7 @@ public class PlayActivity extends ChessBoardActivity
         super.onNewGameStarted(variant);
 
         feedbackNewGameStarted(myTurn, textViewLastMove);
+        gameOverNode = null;
 
         updateForNewGame();
     }
@@ -764,6 +769,106 @@ public class PlayActivity extends ChessBoardActivity
         doToast(getString(R.string.cc_hint_result, text));
     }
 
+    /** Shows the result card once per finished game. */
+    private void maybeShowGameOver() {
+        if (!gameApi.isEnded() || gameApi.getCurrentNode() == gameOverNode) {
+            return;
+        }
+        gameOverNode = gameApi.getCurrentNode();
+        showGameOver();
+    }
+
+    private void showGameOver() {
+        int state =
+                gameApi.getFinalState() != -1 ? gameApi.getFinalState() : gameApi.getEngineState();
+        boolean draw =
+                state == BoardConstants.DRAW_MATERIAL
+                        || state == BoardConstants.STALEMATE
+                        || state == BoardConstants.DRAW_50
+                        || state == BoardConstants.DRAW_REPEAT
+                        || state == BoardConstants.DRAW_AGREEMENT
+                        || state == BoardConstants.DUCK_STALEMATE_WIN;
+        boolean won = false;
+        if (!draw) {
+            if (state == BoardConstants.BLACK_RESIGNED
+                    || state == BoardConstants.BLACK_FORFEIT_TIME) {
+                won = myTurn == BoardConstants.WHITE;
+            } else if (state == BoardConstants.WHITE_RESIGNED
+                    || state == BoardConstants.WHITE_FORFEIT_TIME) {
+                won = myTurn == BoardConstants.BLACK;
+            } else if (state == BoardConstants.MATE) {
+                won = gameApi.getTurn() != myTurn;
+            }
+        }
+        BotProfile bot = botOpponent == null ? null : botOpponent.profile();
+        CharSequence title;
+        if (draw) {
+            title = getString(R.string.cc_game_draw);
+        } else if (won && bot != null) {
+            title = getString(R.string.cc_game_beat_bot, bot.name);
+        } else if (won) {
+            title = getString(R.string.cc_game_won);
+        } else {
+            title = getString(R.string.cc_game_lost);
+        }
+        CharSequence speech =
+                bot != null && !bot.description.isEmpty()
+                        ? bot.description
+                        : getString(
+                                draw
+                                        ? R.string.cc_speech_draw
+                                        : won ? R.string.cc_speech_win : R.string.cc_speech_lose);
+        final String pgn = gameApi.exportFullPGN();
+        new GameOverDialog(
+                        this,
+                        bot,
+                        title,
+                        getString(reason(state)),
+                        speech,
+                        pgn,
+                        new GameOverDialog.Actions() {
+                            @Override
+                            public void review() {
+                                Intent analyze =
+                                        new Intent(PlayActivity.this, AnalyzeActivity.class);
+                                analyze.putExtra(AnalyzeActivity.EXTRA_PGN, pgn);
+                                startActivity(analyze);
+                            }
+
+                            @Override
+                            public void newBot() {
+                                startActivity(new Intent(PlayActivity.this, BotsActivity.class));
+                            }
+                        })
+                .show();
+    }
+
+    private static int reason(int state) {
+        switch (state) {
+            case BoardConstants.MATE:
+                return R.string.cc_by_checkmate;
+            case BoardConstants.WHITE_RESIGNED:
+            case BoardConstants.BLACK_RESIGNED:
+                return R.string.cc_by_resignation;
+            case BoardConstants.WHITE_FORFEIT_TIME:
+            case BoardConstants.BLACK_FORFEIT_TIME:
+                return R.string.cc_by_time;
+            case BoardConstants.STALEMATE:
+            case BoardConstants.DUCK_STALEMATE_WIN:
+                return R.string.cc_by_stalemate;
+            case BoardConstants.DRAW_MATERIAL:
+                return R.string.cc_by_material;
+            case BoardConstants.DRAW_50:
+                return R.string.cc_by_fifty;
+            case BoardConstants.DRAW_REPEAT:
+                return R.string.cc_by_repetition;
+            case BoardConstants.DRAW_AGREEMENT:
+                return R.string.cc_by_agreement;
+            default:
+                return R.string.cc_game_ended;
+        }
+    }
+
     private void navigateHistory(Runnable navigation) {
         enginePausedForHistory = true;
         // Abort also invalidates results already queued for delivery on the main thread.
@@ -818,6 +923,7 @@ public class PlayActivity extends ChessBoardActivity
         updatePlayers();
         updateClockViews();
         updateEco();
+        maybeShowGameOver();
     }
 
     protected void updateLastMove() {

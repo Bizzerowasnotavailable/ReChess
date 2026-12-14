@@ -757,4 +757,25 @@
     <string name="cc_bots_check_done">New bots added</string>
     <string name="cc_bots_check_none">No new bots</string>
     <string name="cc_bots_check_failed">Could not reach the archive</string>
+    <string name="cc_game_won">You Won!</string>
+    <string name="cc_game_lost">You Lost</string>
+    <string name="cc_game_draw">Draw</string>
+    <string name="cc_game_beat_bot">You Beat %1$s!</string>
+    <string name="cc_by_checkmate">by Checkmate</string>
+    <string name="cc_by_resignation">by Resignation</string>
+    <string name="cc_by_time">by Time</string>
+    <string name="cc_by_stalemate">by Stalemate</string>
+    <string name="cc_by_material">by Insufficient Material</string>
+    <string name="cc_by_fifty">by the 50-move rule</string>
+    <string name="cc_by_repetition">by Repetition</string>
+    <string name="cc_by_agreement">by Agreement</string>
+    <string name="cc_by_hill">by Hill Win</string>
+    <string name="cc_game_ended">Game over</string>
+    <string name="cc_game_review">Game Review</string>
+    <string name="cc_new_bot">New Bot</string>
+    <string name="cc_share_game">Share game</string>
+    <string name="cc_close">Close</string>
+    <string name="cc_speech_win">Great game! You played well.</string>
+    <string name="cc_speech_lose">Good game! Try again.</string>
+    <string name="cc_speech_draw">Fair result. Well played.</string>
 </resources>
