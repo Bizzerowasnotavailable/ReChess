@@ -1,5 +1,14 @@
 apply plugin: 'com.android.application'
 
+// Release signing reads keystore.properties, which stays out of version control. Without it,
+// release builds fall back to the debug key so the tree still builds for contributors.
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+def hasReleaseSigning = keystorePropertiesFile.exists() && keystoreProperties.containsKey('storeFile')
+
 android {
     androidResources {
         generateLocaleConfig true
@@ -13,8 +22,13 @@ android {
     }
 
     signingConfigs {
-        config {
-            storeFile file('../../android-keystore')
+        if (hasReleaseSigning) {
+            config {
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
         }
     }
     compileSdkVersion 36
@@ -33,7 +47,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
-            signingConfig signingConfigs.config
+            signingConfig hasReleaseSigning ? signingConfigs.config : signingConfigs.debug
         }
     }
     flavorDimensions "deps"

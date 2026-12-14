@@ -77,7 +77,25 @@ The store links below install the original app, without the bot opponents. Test 
 | Store | Link |
 |---|---|
 | F-Droid | [https://f-droid.org/packages/jwtc.android.chess/](https://f-droid.org/packages/jwtc.android.chess/) |
-| Google Play | [https://play.google.com/store/apps/details?id=jwtc.android.chess](https://play.google.com/store/apps/details?id=jwtc.android.chess) |
+
+### Release builds
+
+A release build is signed with the key named in `keystore.properties` in the repository root:
+
+```properties
+storeFile=rechess-release.jks
+storePassword=...
+keyAlias=rechess
+keyPassword=...
+```
+
+Both files stay out of version control. Without `keystore.properties`, the release build falls back to the debug key.
+
+```sh
+./gradlew assembleFossRelease
+```
+
+The APK lands in `app/build/outputs/apk/foss/release/`.
 
 
 ## Roadmap

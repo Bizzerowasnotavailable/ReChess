@@ -1,5 +1,9 @@
 # Android.gitignore
 
+# Release signing material: never commit these
+keystore.properties
+*.jks
+
 # emacs
 *.*~
 
