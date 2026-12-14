@@ -35,6 +35,7 @@ public class MoreActivity extends AppCompatActivity {
         addRow(list, "🎨", R.string.start_boardpreferences, BoardPreferencesActivity.class);
         addRow(list, "♿", R.string.start_accessibility_preferences, AccessibilityPreferences.class);
         addRow(list, "⬇", R.string.cc_bots_check, v -> checkBots());
+        addRow(list, "⬆", R.string.cc_check_updates, v -> checkUpdates());
 
         TextView version = findViewById(R.id.TextMoreVersion);
         version.setText(getString(R.string.cc_more_version, versionName()));
@@ -47,6 +48,26 @@ public class MoreActivity extends AppCompatActivity {
         } catch (Exception error) {
             return "";
         }
+    }
+
+    /** Asks GitHub for a newer release and reports the result. */
+    private void checkUpdates() {
+        Toast.makeText(this, R.string.cc_checking_updates, Toast.LENGTH_SHORT).show();
+        UpdateChecker.check(
+                this,
+                true,
+                (version, url, failed) -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+                    if (failed) {
+                        Toast.makeText(this, R.string.cc_update_failed, Toast.LENGTH_LONG).show();
+                    } else if (version != null) {
+                        UpdateChecker.show(this, version);
+                    } else {
+                        Toast.makeText(this, R.string.cc_update_latest, Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 
     /** Asks the archive for new bots and reports the result. */

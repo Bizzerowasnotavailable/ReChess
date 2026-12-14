@@ -195,7 +195,6 @@ public class PlayActivity extends ChessBoardActivity
         layoutBotBubble = findViewById(R.id.LayoutBotBubble);
         imageGameBotBubble = findViewById(R.id.ImageGameBotBubble);
         textGameBotBubble = findViewById(R.id.TextGameBotBubble);
-        findViewById(R.id.ButtonGameMenu).setOnClickListener(v -> playMenuDialog.show());
         findViewById(R.id.ButtonGameBack)
                 .setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
 

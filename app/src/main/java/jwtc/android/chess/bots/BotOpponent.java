@@ -3,6 +3,8 @@ package jwtc.android.chess.bots;
 import android.content.Context;
 import android.util.Log;
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -57,7 +59,11 @@ public final class BotOpponent {
             bookLoaded = true;
             if (!profile.book.isEmpty()) {
                 String path = BOOK_DIR + profile.book + ".json";
-                try (InputStream input = context.getAssets().open(path)) {
+                File downloaded = new File(context.getFilesDir(), path);
+                try (InputStream input =
+                        downloaded.isFile()
+                                ? new FileInputStream(downloaded)
+                                : context.getAssets().open(path)) {
                     StringBuilder text = new StringBuilder();
                     try (BufferedReader reader =
                             new BufferedReader(

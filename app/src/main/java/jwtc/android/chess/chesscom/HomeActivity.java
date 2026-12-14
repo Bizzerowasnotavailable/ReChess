@@ -54,6 +54,15 @@ public class HomeActivity extends AppCompatActivity {
                 .setOnClickListener(v -> startActivity(new Intent(this, MoreActivity.class)));
         findViewById(R.id.NavWatch)
                 .setOnClickListener(v -> startActivity(new Intent(this, GamesListActivity.class)));
+
+        UpdateChecker.check(
+                this,
+                false,
+                (version, url, failed) -> {
+                    if (version != null && !isFinishing() && !isDestroyed()) {
+                        UpdateChecker.show(this, version);
+                    }
+                });
     }
 
     @Override

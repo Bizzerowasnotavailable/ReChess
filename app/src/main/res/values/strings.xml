@@ -779,6 +779,14 @@
     <string name="cc_explorer">Explorer</string>
     <string name="cc_save_game">Save Game</string>
     <string name="cc_explorer_empty">No openings for this position</string>
+    <string name="cc_check_updates">Check for updates</string>
+    <string name="cc_checking_updates">Checking for updates…</string>
+    <string name="cc_update_available">Update available</string>
+    <string name="cc_update_message">Version %1$s is ready. You have %2$s.</string>
+    <string name="cc_update_download">Download</string>
+    <string name="cc_update_later">Later</string>
+    <string name="cc_update_latest">You have the latest version</string>
+    <string name="cc_update_failed">Could not check for updates</string>
     <string name="cc_speech_win">Great game! You played well.</string>
     <string name="cc_speech_lose">Good game! Try again.</string>
     <string name="cc_speech_draw">Fair result. Well played.</string>

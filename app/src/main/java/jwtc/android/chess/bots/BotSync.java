@@ -39,11 +39,16 @@ public final class BotSync {
     private static final String FILE_DIR = "bots";
     private static final String FILE_NAME = "fetched-bots.json";
     private static final String AVATAR_DIR = "bots/avatars";
+    private static final String BOOK_DIR = "bots/books";
+    private static final String BOOK_URL =
+            "https://raw.githubusercontent.com/Bizzerowasnotavailable/ReChess/builds/books/%s.json";
     private static final String PREF_LAST_CHECK = "botsLastCheck";
     private static final long CHECK_INTERVAL_MILLIS = 24L * 60L * 60L * 1000L;
     private static final int MAX_BODY_BYTES = 8 * 1024 * 1024;
     private static final int MAX_AVATAR_BYTES = 1024 * 1024;
     private static final int MAX_AVATARS_PER_RUN = 40;
+    private static final int MAX_BOOK_BYTES = 2 * 1024 * 1024;
+    private static final int MAX_BOOKS_PER_RUN = 8;
     private static final int TIMEOUT_MILLIS = 10000;
 
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
@@ -104,6 +109,10 @@ public final class BotSync {
             }
         }
 
+        if (downloadMissingBooks(context, entries)) {
+            updated = true;
+        }
+
         File avatarDir = new File(context.getFilesDir(), AVATAR_DIR);
         if (!avatarDir.isDirectory() && !avatarDir.mkdirs()) {
             throw new IOException("Cannot create " + avatarDir);
@@ -130,6 +139,72 @@ public final class BotSync {
         }
         write(context, entries);
         return updated;
+    }
+
+    /** Fetches the converted books of new bots, at most a few per check. */
+    private static boolean downloadMissingBooks(Context context, List<JsonObject> entries) {
+        Set<String> names = new HashSet<>();
+        for (JsonObject bot : entries) {
+            String name = bot.get("book").getAsString();
+            if (!name.isEmpty() && name.matches("[A-Za-z0-9._-]+") && !hasBook(context, name)) {
+                names.add(name);
+            }
+        }
+        boolean downloaded = false;
+        int count = 0;
+        for (String name : names) {
+            if (count >= MAX_BOOKS_PER_RUN) {
+                break;
+            }
+            if (downloadBook(context, name)) {
+                downloaded = true;
+                count++;
+            }
+        }
+        return downloaded;
+    }
+
+    private static boolean hasBook(Context context, String name) {
+        if (new File(context.getFilesDir(), BOOK_DIR + "/" + name + ".json").isFile()) {
+            return true;
+        }
+        try (InputStream ignored = context.getAssets().open("bots/books/" + name + ".json")) {
+            return true;
+        } catch (IOException error) {
+            return false;
+        }
+    }
+
+    private static boolean downloadBook(Context context, String name) {
+        try {
+            String body =
+                    new String(
+                            read(
+                                    String.format(java.util.Locale.ROOT, BOOK_URL, name),
+                                    MAX_BOOK_BYTES),
+                            StandardCharsets.UTF_8);
+            if (BotBook.parse(body).size() == 0) {
+                return false;
+            }
+            File dir = new File(context.getFilesDir(), BOOK_DIR);
+            if (!dir.isDirectory() && !dir.mkdirs()) {
+                return false;
+            }
+            File target = new File(dir, name + ".json");
+            File temp = new File(dir, name + ".json.tmp");
+            try (FileOutputStream output = new FileOutputStream(temp)) {
+                output.write(body.getBytes(StandardCharsets.UTF_8));
+            }
+            if (temp.renameTo(target)) {
+                return true;
+            }
+            // noinspection ResultOfMethodCallIgnored
+            target.delete();
+            return temp.renameTo(target);
+        } catch (Exception error) {
+            Log.w(TAG, "Book failed: " + name, error);
+            return false;
+        }
     }
 
     private static String existingAvatar(File dir, String id) {
