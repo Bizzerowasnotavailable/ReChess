@@ -27,8 +27,6 @@ import jwtc.android.chess.helpers.EinkMode;
 import jwtc.android.chess.helpers.StartItem;
 import jwtc.android.chess.helpers.StartItemAdapter;
 import jwtc.android.chess.hotspotboard.HotspotBoardActivity;
-import jwtc.android.chess.ics.ICSClient;
-import jwtc.android.chess.lichess.LichessLobbyActivity;
 import jwtc.android.chess.links.AppLink;
 import jwtc.android.chess.links.LinkSharing;
 import jwtc.android.chess.play.PlayActivity;
@@ -120,12 +118,6 @@ public class StartBaseActivity extends AppCompatActivity {
                                 R.string.start_play,
                                 R.string.start_play_description,
                                 PlayActivity.class),
-                        new StartItem(
-                                R.drawable.lichess,
-                                R.string.start_lichess,
-                                R.string.start_lichess_description,
-                                LichessLobbyActivity.class),
-                        new StartItem(R.drawable.fics, R.string.start_ics, ICSClient.class),
                         new StartItem(
                                 R.drawable.percent,
                                 R.string.start_practice,

@@ -6,8 +6,8 @@ import android.widget.Toast;
 import jwtc.android.chess.R;
 import jwtc.android.chess.activities.BaseActivity;
 import jwtc.android.chess.analyze.AnalyzeActivity;
+import jwtc.android.chess.chesscom.HomeActivity;
 import jwtc.android.chess.hotspotboard.HotspotBoardActivity;
-import jwtc.android.chess.lichess.LichessLobbyActivity;
 
 /** Validates external URLs before forwarding only the expected data to an app screen. */
 public class LinkActivity extends BaseActivity {
@@ -36,12 +36,8 @@ public class LinkActivity extends BaseActivity {
                     target = new Intent(this, HotspotBoardActivity.class);
                     target.putExtra(EXTRA_HOST, link.content);
                     break;
-                case "online":
-                    target = new Intent(this, LichessLobbyActivity.class);
-                    target.putExtra(EXTRA_USER, link.content);
-                    break;
                 default:
-                    target = new Intent(this, jwtc.android.chess.start.class);
+                    target = new Intent(this, HomeActivity.class);
             }
             target.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(target);

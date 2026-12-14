@@ -13,7 +13,6 @@ import jwtc.android.chess.R;
 import jwtc.android.chess.activities.AccessibilityPreferences;
 import jwtc.android.chess.activities.BoardPreferencesActivity;
 import jwtc.android.chess.hotspotboard.HotspotBoardActivity;
-import jwtc.android.chess.lichess.LichessLobbyActivity;
 import jwtc.android.chess.study.StudiesActivity;
 
 /** Settings and secondary features, without the old tile screen. */
@@ -27,7 +26,6 @@ public class MoreActivity extends AppCompatActivity {
         findViewById(R.id.ButtonBack).setOnClickListener(v -> finish());
 
         LinearLayout list = findViewById(R.id.ListMore);
-        addRow(list, "🌐", R.string.start_lichess, LichessLobbyActivity.class);
         addRow(list, "💾", R.string.app_name_save_games, GamesListActivity.class);
         addRow(list, "📚", R.string.studies, StudiesActivity.class);
         addRow(list, "📡", R.string.start_wifiboard, HotspotBoardActivity.class);

@@ -244,10 +244,7 @@
             android:screenOrientation="locked"
             android:launchMode="singleInstance"
             android:taskAffinity=""
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-            </intent-filter>
+            android:exported="false">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value=".start" />
@@ -255,10 +252,7 @@
         <activity
             android:name="jwtc.android.chess.ics.ICSPrefs"
             android:label="@string/preferences"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-            </intent-filter>
+            android:exported="false">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value=".ics.ICSClient" />
@@ -266,10 +260,7 @@
         <activity
             android:name="jwtc.android.chess.ics.CustomCommands"
             android:label="@string/preferences"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-            </intent-filter>
+            android:exported="false">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value=".ics.ICSPrefs" />
@@ -302,18 +293,7 @@
         <activity
             android:name=".lichess.LichessLobbyActivity"
             android:launchMode="singleTask"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:scheme="jwtc.android.chess"
-                    android:host="oauth2redirect" />
-            </intent-filter>
-        </activity>
+            android:exported="false" />
         <activity
             android:name=".lichess.LichessGameActivity"
             android:exported="false">

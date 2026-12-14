@@ -7,8 +7,8 @@ A free, open-source chess app — no ads, just chess.
 ## Features
 
 - Standard chess, Chess 960, Duck chess
-- Play online on [Lichess](https://lichess.org) and [FICS](https://freechess.org)
-- Lichess puzzles. Mate in two collection
+- Mate in two collection
+- Offline play only. Online play was removed from this fork.
 - Cast the board to your Chromecast device
 - ECO opening explorer
 - Local game database with search
@@ -25,7 +25,7 @@ The fork opens on a dark home screen in the style of Chess.com: a puzzle card, a
 - **Play** opens **New Game**. Pick a time control, then **Start Game** against the selected bot. **Play a Friend** opens the WiFi board for a match over the local network. **Play in Person** starts a two-player game on one device.
 - **Play Bots** opens the bot grid. Bots are grouped by archive group. Tap one to see its line, then press **Play** to start a game. Pick White or Black next to the clock.
 - **Puzzles**, **Learn** and **Watch** open the puzzle collection, endgame practice and your saved games.
-- **More** opens online play on Lichess, saved games, studies, the WiFi board, the board settings and the accessibility settings.
+- **More** opens saved games, studies, the WiFi board, the board settings and the accessibility settings.
 
 The tile start screen is no longer used on phones. It remains only as the Android TV entry point.
 
