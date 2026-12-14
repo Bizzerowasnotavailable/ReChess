@@ -76,7 +76,7 @@
         <item>@string/color_scheme_purple</item>
         <item>@string/color_scheme_custom</item>
         <item>@string/color_scheme_eink</item>
-        <item>@string/color_scheme_chesscom</item>
+        <item>@string/color_scheme_og</item>
     </string-array>
     <string-array name="colorscheme_indexes">
         <item>0</item>
