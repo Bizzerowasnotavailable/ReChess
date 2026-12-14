@@ -92,6 +92,14 @@
                 android:value=".chesscom.PlayMenuActivity" />
         </activity>
         <activity
+            android:name=".chesscom.MoreActivity"
+            android:theme="@style/ChessComTheme"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".chesscom.HomeActivity" />
+        </activity>
+        <activity
             android:name=".start"
             android:theme="@style/ChessStart"
             android:exported="true">

@@ -725,7 +725,7 @@
     <string name="cc_practice">Practice</string>
     <string name="cc_endgames">Endgames</string>
     <string name="cc_play_bot">Play a bot</string>
-    <string name="cc_saved_games">Saved games</string>
+    <string name="cc_wordmark">ReChess</string>
     <string name="cc_back">Back</string>
     <string name="cc_new_game">New Game</string>
     <string name="cc_start_game">Start Game</string>
@@ -739,4 +739,6 @@
     <string name="cc_bot_group_count">%1$s %2$d</string>
     <string name="cc_new_game_vs">Opponent: %1$s</string>
     <string name="cc_new_game_vs_computer">Opponent: computer</string>
+    <string name="cc_more_title">More</string>
+    <string name="cc_more_version">Version %1$s</string>
 </resources>

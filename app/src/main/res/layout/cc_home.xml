@@ -7,55 +7,16 @@
     android:background="@color/ccBackground"
     android:orientation="vertical">
 
-    <!-- Top bar: avatar, streak, then the small counters on the right. -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
         android:paddingStart="16dp"
-        android:paddingEnd="8dp">
-
-        <TextView
-            android:id="@+id/TextHomeAvatar"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="@drawable/cc_circle"
-            android:gravity="center"
-            android:text="♟"
-            android:textColor="@color/ccText"
-            android:textSize="18sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:text="🔥"
-            android:textSize="18sp" />
-
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
-
-        <TextView
-            android:id="@+id/TopDiamonds"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/cc_more"
-            android:padding="10dp"
-            android:text="💎"
-            android:textSize="18sp" />
-
-        <TextView
-            android:id="@+id/TopFriends"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/cc_saved_games"
-            android:padding="10dp"
-            android:text="👥"
-            android:textSize="18sp" />
-    </LinearLayout>
+        android:paddingEnd="16dp"
+        android:text="@string/cc_wordmark"
+        android:textColor="@color/ccText"
+        android:textSize="20sp"
+        android:textStyle="bold" />
 
     <ScrollView
         android:layout_width="match_parent"

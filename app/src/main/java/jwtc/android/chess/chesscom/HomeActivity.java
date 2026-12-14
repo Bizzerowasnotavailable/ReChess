@@ -18,7 +18,6 @@ import jwtc.android.chess.bots.BotCatalog;
 import jwtc.android.chess.bots.BotProfile;
 import jwtc.android.chess.practice.PracticeActivity;
 import jwtc.android.chess.puzzle.PuzzleActivity;
-import jwtc.android.chess.start;
 
 /** The start screen of the fork: a dark page with cards and one green action. */
 public class HomeActivity extends AppCompatActivity {
@@ -51,11 +50,9 @@ public class HomeActivity extends AppCompatActivity {
         findViewById(R.id.NavPuzzles).setOnClickListener(v -> openPuzzles());
         findViewById(R.id.NavLearn)
                 .setOnClickListener(v -> startActivity(new Intent(this, PracticeActivity.class)));
+        findViewById(R.id.NavMore)
+                .setOnClickListener(v -> startActivity(new Intent(this, MoreActivity.class)));
         findViewById(R.id.NavWatch)
-                .setOnClickListener(v -> startActivity(new Intent(this, GamesListActivity.class)));
-        findViewById(R.id.NavMore).setOnClickListener(v -> openMore());
-        findViewById(R.id.TopDiamonds).setOnClickListener(v -> openMore());
-        findViewById(R.id.TopFriends)
                 .setOnClickListener(v -> startActivity(new Intent(this, GamesListActivity.class)));
     }
 
@@ -120,9 +117,5 @@ public class HomeActivity extends AppCompatActivity {
 
     private void openBots() {
         startActivity(new Intent(this, BotsActivity.class));
-    }
-
-    private void openMore() {
-        startActivity(new Intent(this, start.class));
     }
 }

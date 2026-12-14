@@ -25,9 +25,9 @@ The fork opens on a dark home screen in the style of Chess.com: a puzzle card, a
 - **Play** opens **New Game**. Pick a time control, then **Start Game** against the selected bot, or use **Play a Friend** for two players on one device.
 - **Play Bots** opens the bot grid. Bots are grouped by archive group. Tap one to see its line, then press **Play** to start a game. Pick White or Black next to the clock.
 - **Puzzles**, **Learn** and **Watch** open the puzzle collection, endgame practice and your saved games.
-- **More** opens the original start screen, so every old screen is still one tap away.
+- **More** opens online play on Lichess, saved games, studies, the WiFi board, the board settings and the accessibility settings.
 
-The board, analysis and database screens keep their original look for now.
+The tile start screen is no longer used on phones. It remains only as the Android TV entry point. The board, analysis and database screens keep their original look for now.
 
 ## Dictating moves
 
