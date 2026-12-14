@@ -76,6 +76,7 @@
         <item>@string/color_scheme_purple</item>
         <item>@string/color_scheme_custom</item>
         <item>@string/color_scheme_eink</item>
+        <item>@string/color_scheme_chesscom</item>
     </string-array>
     <string-array name="colorscheme_indexes">
         <item>0</item>
@@ -89,6 +90,7 @@
         <item>8</item>
         <item>9</item>
         <item>10</item>
+        <item>11</item>
     </string-array>
     <string-array name="match_time_minutes">
         <item>0</item>

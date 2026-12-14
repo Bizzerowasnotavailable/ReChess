@@ -9,6 +9,7 @@ public class ColorSchemes {
     // come from customDarkColor and customLightColor.
     public static final int CUSTOM_COLOR_SCHEME = 9;
     public static final int EINK_COLOR_SCHEME = 10; // Greyscale scheme for e-ink screens
+    public static final int CHESSCOM_COLOR_SCHEME = 11;
 
     public static final int DARK_SQUARE = 0;
     public static final int LIGHT_SQUARE = 1;
@@ -18,7 +19,7 @@ public class ColorSchemes {
     public static final int COORD_TEXT = 5;
 
     // [color scheme index] x [color index]
-    private static final int[][] colorScheme = new int[11][6];
+    private static final int[][] colorScheme = new int[12][6];
 
     private static final int DEFAULT_HIGHLIGHT = 0x66ffff00;
     private static final int DEFAULT_COORD_BACKGROUND = 0x99ffffff;
@@ -33,15 +34,12 @@ public class ColorSchemes {
     private static int customLightColor = 0xffFFCC78;
 
     static {
-        // Default board: brick red light squares and a dark green-grey dark
-        // square, matching the reference game screen. Coordinates sit directly
-        // on the square, so their background is transparent.
-        colorScheme[0][DARK_SQUARE] = 0xff3d4a42;
-        colorScheme[0][LIGHT_SQUARE] = 0xffb0635a;
-        colorScheme[0][SELECTED_SQUARE] = 0xff6d8a4f;
-        colorScheme[0][HIGHLIGHT] = 0x66ffd54f;
-        colorScheme[0][COORD_BACKGROUND] = 0x00000000;
-        colorScheme[0][COORD_TEXT] = 0xff2b2b2b;
+        colorScheme[0][DARK_SQUARE] = 0xeeFAAE2F;
+        colorScheme[0][LIGHT_SQUARE] = 0xeeFFCC78;
+        colorScheme[0][SELECTED_SQUARE] = 0xffFFE1B0;
+        colorScheme[0][HIGHLIGHT] = 0xffFFE1B0;
+        colorScheme[0][COORD_BACKGROUND] = DEFAULT_COORD_BACKGROUND;
+        colorScheme[0][COORD_TEXT] = DEFAULT_COORD_TEXT;
 
         colorScheme[1][DARK_SQUARE] = 0xee629EFC;
         colorScheme[1][LIGHT_SQUARE] = 0xee93BBFA;
@@ -106,6 +104,16 @@ public class ColorSchemes {
         colorScheme[CUSTOM_COLOR_SCHEME][HIGHLIGHT] = DEFAULT_HIGHLIGHT;
         colorScheme[CUSTOM_COLOR_SCHEME][COORD_BACKGROUND] = DEFAULT_COORD_BACKGROUND;
         colorScheme[CUSTOM_COLOR_SCHEME][COORD_TEXT] = DEFAULT_COORD_TEXT;
+
+        // Brick red light squares and a dark green-grey dark square, matching the
+        // reference game screen. Coordinates sit directly on the square, so their
+        // background is transparent.
+        colorScheme[CHESSCOM_COLOR_SCHEME][DARK_SQUARE] = 0xff3d4a42;
+        colorScheme[CHESSCOM_COLOR_SCHEME][LIGHT_SQUARE] = 0xffb0635a;
+        colorScheme[CHESSCOM_COLOR_SCHEME][SELECTED_SQUARE] = 0xff6d8a4f;
+        colorScheme[CHESSCOM_COLOR_SCHEME][HIGHLIGHT] = 0x66ffd54f;
+        colorScheme[CHESSCOM_COLOR_SCHEME][COORD_BACKGROUND] = 0x00000000;
+        colorScheme[CHESSCOM_COLOR_SCHEME][COORD_TEXT] = 0xff2b2b2b;
 
         // Greyscale scheme for e-ink displays.
         //

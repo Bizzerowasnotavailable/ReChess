@@ -55,6 +55,7 @@
     <string name="color_scheme_purple">Purple</string>
     <string name="color_scheme_custom">Custom</string>
     <string name="color_scheme_eink">Greyscale (e-ink)</string>
+    <string name="color_scheme_chesscom">Chess.com</string>
     <string name="custom_square_colors">Custom square colors</string>
     <string name="custom_dark_square_color">Dark square</string>
     <string name="custom_light_square_color">Light square</string>
