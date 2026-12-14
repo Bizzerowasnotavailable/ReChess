@@ -775,6 +775,10 @@
     <string name="cc_new_bot">New Bot</string>
     <string name="cc_share_game">Share game</string>
     <string name="cc_close">Close</string>
+    <string name="cc_flip_board">Flip Board</string>
+    <string name="cc_explorer">Explorer</string>
+    <string name="cc_save_game">Save Game</string>
+    <string name="cc_explorer_empty">No openings for this position</string>
     <string name="cc_speech_win">Great game! You played well.</string>
     <string name="cc_speech_lose">Good game! Try again.</string>
     <string name="cc_speech_draw">Fair result. Well played.</string>

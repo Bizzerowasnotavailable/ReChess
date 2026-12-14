@@ -39,6 +39,7 @@ import jwtc.android.chess.bots.BotProfile;
 import jwtc.android.chess.bots.BotStrength;
 import jwtc.android.chess.chesscom.BotsActivity;
 import jwtc.android.chess.chesscom.GameOverDialog;
+import jwtc.android.chess.chesscom.PlayOptionsDialog;
 import jwtc.android.chess.constants.PieceSets;
 import jwtc.android.chess.engine.EngineApi;
 import jwtc.android.chess.engine.EngineEvaluation;
@@ -215,7 +216,7 @@ public class PlayActivity extends ChessBoardActivity
         View butPrev = findViewById(R.id.ButtonPrevious);
         butPrev.setOnClickListener(v -> navigateHistory(() -> gameApi.undoMove()));
 
-        findViewById(R.id.ButtonBottomOptions).setOnClickListener(v -> playMenuDialog.show());
+        findViewById(R.id.ButtonBottomOptions).setOnClickListener(v -> showPlayOptions());
         findViewById(R.id.ButtonBottomAbort).setOnClickListener(v -> confirmAbort());
         findViewById(R.id.ButtonBottomHint).setOnClickListener(v -> requestHint());
         findViewById(R.id.ButtonBottomUndo)
@@ -767,6 +768,58 @@ public class PlayActivity extends ChessBoardActivity
             }
         }
         doToast(getString(R.string.cc_hint_result, text));
+    }
+
+    /** Opens the short in-game options: flip, explorer, share and save. */
+    private void showPlayOptions() {
+        new PlayOptionsDialog(
+                        this,
+                        new PlayOptionsDialog.Actions() {
+                            @Override
+                            public void flipBoard() {
+                                switchFlip.setChecked(!switchFlip.isChecked());
+                            }
+
+                            @Override
+                            public void explorer() {
+                                openExplorer();
+                            }
+
+                            @Override
+                            public void shareGame() {
+                                Intent send = new Intent(Intent.ACTION_SEND);
+                                send.setType("text/plain");
+                                send.putExtra(
+                                        Intent.EXTRA_SUBJECT, getString(R.string.cc_share_game));
+                                send.putExtra(Intent.EXTRA_TEXT, gameApi.exportFullPGN());
+                                startActivity(
+                                        Intent.createChooser(
+                                                send, getString(R.string.cc_share_game)));
+                            }
+
+                            @Override
+                            public void saveGame() {
+                                PlayActivity.this.saveGame();
+                            }
+                        })
+                .show();
+    }
+
+    /** Shows the openings of the current position. */
+    private void openExplorer() {
+        JSONArray openings = ecoService.getAvailable();
+        if (openings == null || openings.length() == 0) {
+            doToast(getString(R.string.cc_explorer_empty));
+            return;
+        }
+        String title = ecoService.getEcoNameByHash(gameApi.getHashKey());
+        new EcoDialog(
+                        this,
+                        this,
+                        REQUEST_ECO,
+                        title == null ? getString(R.string.eco_openings_description) : title,
+                        openings)
+                .show();
     }
 
     /** Shows the result card once per finished game. */
