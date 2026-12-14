@@ -1,4 +1,6 @@
-# Chess for Android
+# Chess for Android — ReChess fork
+
+> **This is a custom fork.** It is based on [Chess for Android](https://github.com/jcarolus/android-chess) by Jeroen Carolus. The original app is MIT-licensed; see [License.md](License.md). This fork adds offline bot opponents built from an archived collection of Chess.com bots. It is a personal, non-commercial project. It is not affiliated with, endorsed by, or sponsored by Chess.com.
 
 A free, open-source chess app — no ads, just chess.
 
@@ -14,6 +16,7 @@ A free, open-source chess app — no ads, just chess.
 - Type or dictate moves in Play, Hotspot Board, Lichess games, and Lichess puzzles
 - Manual board setup mode
 - Supports the **Open Exchange Protocol (OEX)**, letting you plug in third-party chess engines
+- **Offline bot opponents** (fork feature): 256 archived Chess.com bots, with their avatars, ratings and opening books
 
 
 ## Dictating moves
@@ -31,6 +34,33 @@ language.
 |---|---|---|---|---|---|---|---|---|
 | Say | Alfa | Bravo | Charlie | Delta | Echo | Foxtrot | Golf | Hotel |
 
+## Offline bot opponents
+
+This fork bundles 256 archived bot profiles, so you can play them without a network connection.
+
+- Open **Game settings** or **New game**, then **Choose opponent**. Pick a bot or go back to the generic computer.
+- The bot shows its name and rating on its side of the board.
+- In Standard games the bot follows its own opening book before the engine searches.
+- The rating sets the search depth or time, plus a chance to play a random legal move. Weak bots blunder often; strong bots search longer.
+
+The archive holds the bots' settings, not the Chess.com engine. Strength and style are approximations, not copies. The opening books come from the archive and hold the first 8 half-moves.
+
+Rebuild the bundled data from the archive with:
+
+```sh
+python3 scripts/prepare-bot-archive.py
+```
+
+## Credits and rights
+
+- **App**: Chess for Android, Copyright (c) Jeroen Carolus, MIT license. Upstream: [jcarolus/android-chess](https://github.com/jcarolus/android-chess).
+- **Bot data**: [chess-bot-archive](https://github.com/customlol/chess-bot-archive) by customlol, MIT license. That project collected the bot profiles, avatars, dialogue and opening books.
+- **Bot names, characters, avatars and dialogue**: property of Chess.com, LLC. This fork uses them in a non-commercial fan project, without permission. Chess.com does not sponsor or endorse this fork.
+- **Opening books**: taken from Chess.com's published engine files through the archive repository.
+- **Trademarks**: "Chess.com", the bot names and the related artwork belong to their owners. Some bots are parodies of real people, and those names belong to those people.
+
+`License.md` covers the app code under the MIT license. It does not grant any rights to the third-party bot data, names, images or dialogue.
+
 ## Developer website
 
 [https://jwtc.nl(https://jwtc.nl)
@@ -41,6 +71,8 @@ language.
 
 
 ## Install
+
+The store links below install the original app, without the bot opponents. Test builds of this fork are on the [Releases](https://github.com/Bizzerowasnotavailable/ReChess/releases) page.
 
 | Store | Link |
 |---|---|
