@@ -22,7 +22,7 @@ A free, open-source chess app — no ads, just chess.
 
 The fork opens on a dark home screen in the style of Chess.com: a puzzle card, a bot card, three stat cards, a row of bot avatars, one green **Play** button and a bottom bar.
 
-- **Play** opens **New Game**. Pick a time control, then **Start Game** against the selected bot, or use **Play a Friend** for two players on one device.
+- **Play** opens **New Game**. Pick a time control, then **Start Game** against the selected bot. **Play a Friend** opens the WiFi board for a match over the local network. **Play in Person** starts a two-player game on one device.
 - **Play Bots** opens the bot grid. Bots are grouped by archive group. Tap one to see its line, then press **Play** to start a game. Pick White or Black next to the clock.
 - **Puzzles**, **Learn** and **Watch** open the puzzle collection, endgame practice and your saved games.
 - **More** opens online play on Lichess, saved games, studies, the WiFi board, the board settings and the accessibility settings.

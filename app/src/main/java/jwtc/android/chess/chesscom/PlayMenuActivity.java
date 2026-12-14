@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import jwtc.android.chess.R;
 import jwtc.android.chess.bots.BotCatalog;
 import jwtc.android.chess.bots.BotProfile;
+import jwtc.android.chess.hotspotboard.HotspotBoardActivity;
 
 /** The play menu: one time control, one green start button and the opponent rows. */
 public class PlayMenuActivity extends AppCompatActivity {
@@ -34,6 +35,9 @@ public class PlayMenuActivity extends AppCompatActivity {
                                         prefs.getString("botId", ""),
                                         true));
         findViewById(R.id.RowFriend)
+                .setOnClickListener(
+                        v -> startActivity(new Intent(this, HotspotBoardActivity.class)));
+        findViewById(R.id.RowPerson)
                 .setOnClickListener(
                         v -> GameStarter.start(this, TimeControl.get(prefs), false, "", true));
         findViewById(R.id.RowBots)
