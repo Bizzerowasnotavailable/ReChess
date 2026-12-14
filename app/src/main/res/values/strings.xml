@@ -742,4 +742,13 @@
     <string name="cc_new_game_vs_computer">Opponent: computer</string>
     <string name="cc_more_title">More</string>
     <string name="cc_more_version">Version %1$s</string>
+    <string name="cc_options">Options</string>
+    <string name="cc_abort">Abort</string>
+    <string name="cc_hint">Hint</string>
+    <string name="cc_undo">Undo</string>
+    <string name="cc_abort_confirm">Resign this game?</string>
+    <string name="cc_abort_confirm_action">Resign</string>
+    <string name="cc_hint_thinking">Checking a move…</string>
+    <string name="cc_hint_result">Hint: %1$s</string>
+    <string name="cc_hint_unavailable">No hint available now</string>
 </resources>

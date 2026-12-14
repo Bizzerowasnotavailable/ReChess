@@ -23,6 +23,7 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +39,7 @@ import jwtc.android.chess.bots.BotProfile;
 import jwtc.android.chess.bots.BotStrength;
 import jwtc.android.chess.constants.PieceSets;
 import jwtc.android.chess.engine.EngineApi;
+import jwtc.android.chess.engine.EngineEvaluation;
 import jwtc.android.chess.engine.EngineListener;
 import jwtc.android.chess.engine.EngineSession;
 import jwtc.android.chess.engine.SearchLimit;
@@ -88,6 +90,7 @@ public class PlayActivity extends ChessBoardActivity
 
     private LocalClockApi localClock;
     private EngineSession engineSession;
+    private boolean hintPending;
     private boolean enginePausedForHistory;
     private SearchLimit searchLimit = SearchLimit.millis(1000);
     private BotOpponent botOpponent;
@@ -208,6 +211,12 @@ public class PlayActivity extends ChessBoardActivity
 
         MaterialButton butPrev = findViewById(R.id.ButtonPrevious);
         butPrev.setOnClickListener(v -> navigateHistory(() -> gameApi.undoMove()));
+
+        findViewById(R.id.ButtonBottomOptions).setOnClickListener(v -> playMenuDialog.show());
+        findViewById(R.id.ButtonBottomAbort).setOnClickListener(v -> confirmAbort());
+        findViewById(R.id.ButtonBottomHint).setOnClickListener(v -> requestHint());
+        findViewById(R.id.ButtonBottomUndo)
+                .setOnClickListener(v -> navigateHistory(() -> gameApi.undoMove()));
 
         butPrev.setOnLongClickListener(
                 v -> {
@@ -685,6 +694,67 @@ public class PlayActivity extends ChessBoardActivity
         if (pos >= 0 && pos < line.size()) {
             navigateHistory(() -> gameApi.goTo(line.get(pos)));
         }
+    }
+
+    /** Abort resigns for the local player, like the chess.com button after the first moves. */
+    private void confirmAbort() {
+        if (gameApi.isEnded()) {
+            return;
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.cc_abort)
+                .setMessage(R.string.cc_abort_confirm)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.cc_abort_confirm_action, (dialog, which) -> abortGame())
+                .show();
+    }
+
+    private void abortGame() {
+        if (engineSession != null) {
+            engineSession.abort(null);
+        }
+        int resigned =
+                myTurn == BoardConstants.WHITE
+                        ? BoardConstants.WHITE_RESIGNED
+                        : BoardConstants.BLACK_RESIGNED;
+        gameApi.setFinalState(resigned);
+    }
+
+    /** Shows the engine's best move as a hint; analysis never plays the move. */
+    private void requestHint() {
+        if (gameApi.isEnded() || gameApi.getTurn() != myTurn) {
+            doToast(getString(R.string.cc_hint_unavailable));
+            return;
+        }
+        EngineSession session = engineSession;
+        if (session == null || !session.isReady() || !session.supportsAnalysis()) {
+            doToast(getString(R.string.cc_hint_unavailable));
+            return;
+        }
+        hintPending = true;
+        doToast(getString(R.string.cc_hint_thinking));
+        session.analyzeCurrentPosition(1500);
+    }
+
+    @Override
+    public void onAnalysisComplete(String fen, String bestMove, EngineEvaluation evaluation) {
+        if (!hintPending) {
+            return;
+        }
+        hintPending = false;
+        if (bestMove == null || bestMove.isEmpty()) {
+            doToast(getString(R.string.cc_hint_unavailable));
+            return;
+        }
+        String text = bestMove;
+        GameApi.PositionSnapshot snapshot = gameApi.getPositionSnapshot(gameApi.getCurrentNode());
+        if (snapshot != null) {
+            GameApi.PositionMove move = snapshot.findTurn(bestMove);
+            if (move != null) {
+                text = move.san;
+            }
+        }
+        doToast(getString(R.string.cc_hint_result, text));
     }
 
     private void navigateHistory(Runnable navigation) {
