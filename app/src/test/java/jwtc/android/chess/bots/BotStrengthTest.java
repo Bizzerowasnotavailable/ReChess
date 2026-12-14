@@ -35,6 +35,31 @@ public class BotStrengthTest {
     }
 
     @Test
+    public void mittensPlaysAtTheTopLevelDespiteItsJokeRating() {
+        com.google.gson.JsonObject json = new com.google.gson.JsonObject();
+        json.addProperty("id", "MittensBot");
+        json.addProperty("name", "Mittens");
+        json.addProperty("rating", 1);
+
+        BotStrength strength = BotStrength.forBot(BotProfile.from(json));
+
+        assertEquals(BotStrength.forRating(3200).millis, strength.millis);
+        assertEquals(0, strength.blunderPercent);
+        assertEquals("1", BotProfile.from(json).ratingLabel());
+    }
+
+    @Test
+    public void aLowRatedBotStillPlaysWeakly() {
+        com.google.gson.JsonObject json = new com.google.gson.JsonObject();
+        json.addProperty("id", "SomeWeakBot");
+        json.addProperty("rating", 1);
+
+        BotStrength strength = BotStrength.forBot(BotProfile.from(json));
+
+        assertEquals(BotStrength.forRating(1).blunderPercent, strength.blunderPercent);
+    }
+
+    @Test
     public void ratingsOutsideTheArchiveAreClamped() {
         assertEquals(
                 BotStrength.forRating(0).blunderPercent,

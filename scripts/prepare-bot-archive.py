@@ -26,6 +26,9 @@ USER_AGENT = (
     "Gecko/20100101 Firefox/132.0"
 )
 OUT = "app/src/main/assets/bots"
+
+# Rating text that the UI shows instead of the archive number.
+RATING_TEXT_OVERRIDES = {"TheMechanicalTurk": "?"}
 BOOK_DEPTH = 8  # plies kept per book
 MAX_POSITIONS = 30000
 MAX_MOVES_PER_POSITION = 8
@@ -156,7 +159,9 @@ def main():
                     "group": bot.get("classification") or group.get("name") or "",
                     "year": group.get("year") or bot.get("_archiveYear") or "",
                     "rating": int(bot.get("rating") or 0),
-                    "ratingText": bot.get("ratingText") or "",
+                    "ratingText": RATING_TEXT_OVERRIDES.get(identifier)
+                    or bot.get("ratingText")
+                    or "",
                     "skill": int(bot.get("komodoSkillLevel") or 0),
                     "personality": bot.get("personality") or "",
                     "book": bot.get("book") or "",

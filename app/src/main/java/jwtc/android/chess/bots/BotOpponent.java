@@ -22,7 +22,7 @@ public final class BotOpponent {
     private BotOpponent(Context context, BotProfile profile) {
         this.context = context;
         this.profile = profile;
-        this.strength = BotStrength.forRating(profile.rating);
+        this.strength = BotStrength.forBot(profile);
     }
 
     /** Loads the bot with this id, or null when the id is empty or unknown. */

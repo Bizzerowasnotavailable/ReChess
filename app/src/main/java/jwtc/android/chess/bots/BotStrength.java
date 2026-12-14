@@ -21,6 +21,20 @@ public final class BotStrength {
         this.blunderPercent = blunderPercent;
     }
 
+    /**
+     * The bot the archive lists as "Mittens": its rating line says 1 as a joke, but the reference
+     * bot plays at the top level, so only its displayed rating is low.
+     */
+    private static final String MITTENS_ID = "MittensBot";
+
+    /** Strength for a profile: the rating, except for the joke rating of Mittens. */
+    public static BotStrength forBot(BotProfile bot) {
+        if (bot != null && MITTENS_ID.equals(bot.id)) {
+            return forRating(3200);
+        }
+        return forRating(bot == null ? 0 : bot.rating);
+    }
+
     public static BotStrength forRating(int rating) {
         int value = Math.max(0, Math.min(rating, 3200));
         if (value < 500) {
