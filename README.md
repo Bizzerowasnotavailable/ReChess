@@ -27,7 +27,9 @@ The fork opens on a dark home screen in the style of Chess.com: a puzzle card, a
 - **Puzzles**, **Learn** and **Watch** open the puzzle collection, endgame practice and your saved games.
 - **More** opens online play on Lichess, saved games, studies, the WiFi board, the board settings and the accessibility settings.
 
-The tile start screen is no longer used on phones. It remains only as the Android TV entry point. The board, analysis and database screens keep their original look for now.
+The tile start screen is no longer used on phones. It remains only as the Android TV entry point.
+
+The play screen is dark too: a ReChess header with Back and Menu, the bot's own line in a speech bubble above the board, and a red and dark green board with the file and rank labels inside the squares. The analysis, puzzle and database screens keep their original look for now.
 
 ## Dictating moves
 

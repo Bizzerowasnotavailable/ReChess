@@ -26,9 +26,9 @@
             android:layout_height="20dp"
             android:layout_gravity="center"
             android:indeterminate="true"
-            android:indeterminateTint="@color/surfaceTextColor"
-            android:contentDescription="@string/engine_thinking_description"
-            android:visibility="invisible" />
+                            android:indeterminateTint="@color/ccTextDim"
+                android:contentDescription="@string/engine_thinking_description"
+                android:visibility="invisible" />
     </FrameLayout>
 
     <TextView
@@ -40,7 +40,8 @@
         android:paddingStart="0dp"
         android:text="@string/placeholder_clock_time"
         android:importantForAccessibility="no"
-        style="@style/MyHeaderTextStyle" />
+        style="@style/MyHeaderTextStyle"
+        android:textColor="@color/ccText" />
 
     <FrameLayout
         android:layout_width="0dp"
@@ -73,6 +74,7 @@
                 android:importantForAccessibility="no"
                 android:maxLines="1"
                 android:text="Title..."
+                android:textColor="@color/ccText"
                 style="@style/MyHeaderTextStyle" />
         </LinearLayout>
     </FrameLayout>

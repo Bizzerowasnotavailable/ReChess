@@ -33,12 +33,15 @@ public class ColorSchemes {
     private static int customLightColor = 0xffFFCC78;
 
     static {
-        colorScheme[0][DARK_SQUARE] = 0xeeFAAE2F;
-        colorScheme[0][LIGHT_SQUARE] = 0xeeFFCC78;
-        colorScheme[0][SELECTED_SQUARE] = 0xffFFE1B0;
-        colorScheme[0][HIGHLIGHT] = 0xffFFE1B0;
-        colorScheme[0][COORD_BACKGROUND] = DEFAULT_COORD_BACKGROUND;
-        colorScheme[0][COORD_TEXT] = DEFAULT_COORD_TEXT;
+        // Default board: brick red light squares and a dark green-grey dark
+        // square, matching the reference game screen. Coordinates sit directly
+        // on the square, so their background is transparent.
+        colorScheme[0][DARK_SQUARE] = 0xff3d4a42;
+        colorScheme[0][LIGHT_SQUARE] = 0xffb0635a;
+        colorScheme[0][SELECTED_SQUARE] = 0xff6d8a4f;
+        colorScheme[0][HIGHLIGHT] = 0x66ffd54f;
+        colorScheme[0][COORD_BACKGROUND] = 0x00000000;
+        colorScheme[0][COORD_TEXT] = 0xff2b2b2b;
 
         colorScheme[1][DARK_SQUARE] = 0xee629EFC;
         colorScheme[1][LIGHT_SQUARE] = 0xee93BBFA;

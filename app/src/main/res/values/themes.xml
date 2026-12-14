@@ -25,6 +25,26 @@
         <item name="materialAlertDialogTheme">@style/ChessComDialogTheme</item>
     </style>
 
+    <!--
+        The same dark palette for the game screen. Kept as a child of ChessTheme
+        so the play layouts keep their custom button and switch styles.
+    -->
+    <style name="ChessComGameTheme" parent="ChessTheme">
+        <item name="android:windowBackground">@color/ccBackground</item>
+        <item name="android:statusBarColor">@color/ccBackground</item>
+        <item name="android:navigationBarColor">@color/ccBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/ccGreen</item>
+        <item name="colorOnPrimary">@color/ccGreenText</item>
+        <item name="colorSurface">@color/ccCard</item>
+        <item name="colorOnSurface">@color/ccText</item>
+        <item name="colorOnBackground">@color/ccText</item>
+        <item name="colorSurfaceVariant">@color/ccSurface</item>
+        <item name="colorOnSurfaceVariant">@color/ccTextDim</item>
+        <item name="android:textColorPrimary">@color/ccText</item>
+        <item name="android:textColorSecondary">@color/ccTextDim</item>
+    </style>
+
     <style name="ChessComGreenButton" parent="Widget.Material3.Button">
         <item name="backgroundTint">@color/ccGreen</item>
         <item name="android:textColor">@color/ccGreenText</item>

@@ -171,7 +171,7 @@ public class BoardPreferencesActivity extends ChessBoardActivity {
     }
 
     private void loadControls(SharedPreferences prefs) {
-        checkBoxCoordinates.setChecked(prefs.getBoolean("showCoords", false));
+        checkBoxCoordinates.setChecked(prefs.getBoolean("showCoords", true));
         checkBoxShowMoves.setChecked(prefs.getBoolean("showMoves", true));
         checkBoxUsePieceAnimation.setChecked(prefs.getBoolean(PREF_USE_PIECE_ANIMATION, true));
         checkBoxShowCapturedPieces.setChecked(prefs.getBoolean("showCapturedPieces", true));

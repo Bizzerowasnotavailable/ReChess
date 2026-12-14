@@ -635,7 +635,7 @@ public abstract class ChessBoardActivity extends BaseActivity implements GameLis
 
         EinkMode.load(prefs);
 
-        ColorSchemes.showCoords = prefs.getBoolean("showCoords", false);
+        ColorSchemes.showCoords = prefs.getBoolean("showCoords", true);
         ColorSchemes.saturationFactor = prefs.getFloat("squareSaturation", 1.0f);
         ColorSchemes.setCustomColors(
                 prefs.getInt("customDarkSquareColor", ColorSchemes.getCustomDarkColor()),

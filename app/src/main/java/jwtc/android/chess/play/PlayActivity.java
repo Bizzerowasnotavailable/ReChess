@@ -32,7 +32,9 @@ import jwtc.android.chess.R;
 import jwtc.android.chess.activities.ChessBoardActivity;
 import jwtc.android.chess.analyze.AnalyzeActivity;
 import jwtc.android.chess.bots.BotAvatars;
+import jwtc.android.chess.bots.BotCatalog;
 import jwtc.android.chess.bots.BotOpponent;
+import jwtc.android.chess.bots.BotProfile;
 import jwtc.android.chess.bots.BotStrength;
 import jwtc.android.chess.constants.PieceSets;
 import jwtc.android.chess.engine.EngineApi;
@@ -119,6 +121,10 @@ public class PlayActivity extends ChessBoardActivity
     private RecyclerView historyRecyclerView;
     private PopupWindow popupWindowInfoBalloon;
     private View boardTopLayout, boardBottomLayout, layoutHistory, layoutEco;
+    private View layoutBotBubble;
+    private ImageView imageGameBotBubble;
+    private TextView textGameBotBubble;
+    private MenuDialog playMenuDialog;
 
     private MoveEntry moveEntry;
 
@@ -174,10 +180,17 @@ public class PlayActivity extends ChessBoardActivity
 
         chessBoardView.setNextFocusRightId(R.id.ButtonMenu);
 
-        final MenuDialog menuDialog = new MenuDialog(this, this, REQUEST_MENU, R.array.play_menu);
+        playMenuDialog = new MenuDialog(this, this, REQUEST_MENU, R.array.play_menu);
 
         MaterialButton buttonMenu = findViewById(R.id.ButtonMenu);
-        buttonMenu.setOnClickListener(v -> menuDialog.show());
+        buttonMenu.setOnClickListener(v -> playMenuDialog.show());
+
+        layoutBotBubble = findViewById(R.id.LayoutBotBubble);
+        imageGameBotBubble = findViewById(R.id.ImageGameBotBubble);
+        textGameBotBubble = findViewById(R.id.TextGameBotBubble);
+        findViewById(R.id.ButtonGameMenu).setOnClickListener(v -> playMenuDialog.show());
+        findViewById(R.id.ButtonGameBack)
+                .setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
 
         topPieces = findViewById(R.id.topPieces);
         bottomPieces = findViewById(R.id.bottomPieces);
@@ -284,6 +297,21 @@ public class PlayActivity extends ChessBoardActivity
         ecoService.load(getAssets());
     }
 
+    /** Shows the selected bot's own line above the board, in a speech bubble. */
+    private void bindBotBubble() {
+        BotProfile bot = vsCPU ? BotCatalog.find(this, getPrefs().getString("botId", "")) : null;
+        if (bot == null) {
+            layoutBotBubble.setVisibility(View.GONE);
+            return;
+        }
+        layoutBotBubble.setVisibility(View.VISIBLE);
+        textGameBotBubble.setText(
+                bot.description.isEmpty()
+                        ? getString(R.string.cc_bot_speech_fallback)
+                        : bot.description);
+        imageGameBotBubble.setImageBitmap(BotAvatars.get(this, bot.avatar));
+    }
+
     @Override
     protected boolean reusesPieceViews() {
         return true;
@@ -309,6 +337,7 @@ public class PlayActivity extends ChessBoardActivity
 
         updateClockByPrefs(false, prefs.getInt("clockActivePlayer", gameApi.getTurn()));
         updateGameSettingsByPrefs();
+        bindBotBubble();
 
         flipBoard = prefs.getBoolean("flipBoard", false);
         switchFlip.setChecked(flipBoard);
