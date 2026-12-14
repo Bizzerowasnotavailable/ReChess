@@ -52,6 +52,12 @@ class BotGridAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
+    /** Rebuilds the rows after the catalog has new bots. */
+    void refresh() {
+        buildRows();
+        notifyDataSetChanged();
+    }
+
     boolean isSection(int position) {
         return rows.get(position) instanceof Section;
     }

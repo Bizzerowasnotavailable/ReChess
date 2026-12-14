@@ -5,13 +5,16 @@ import android.content.pm.PackageInfo;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import jwtc.android.chess.GamesListActivity;
 import jwtc.android.chess.R;
 import jwtc.android.chess.activities.AccessibilityPreferences;
 import jwtc.android.chess.activities.BoardPreferencesActivity;
+import jwtc.android.chess.bots.BotSync;
 import jwtc.android.chess.hotspotboard.HotspotBoardActivity;
 import jwtc.android.chess.study.StudiesActivity;
 
@@ -31,6 +34,7 @@ public class MoreActivity extends AppCompatActivity {
         addRow(list, "📡", R.string.start_wifiboard, HotspotBoardActivity.class);
         addRow(list, "🎨", R.string.start_boardpreferences, BoardPreferencesActivity.class);
         addRow(list, "♿", R.string.start_accessibility_preferences, AccessibilityPreferences.class);
+        addRow(list, "⬇", R.string.cc_bots_check, v -> checkBots());
 
         TextView version = findViewById(R.id.TextMoreVersion);
         version.setText(getString(R.string.cc_more_version, versionName()));
@@ -45,7 +49,33 @@ public class MoreActivity extends AppCompatActivity {
         }
     }
 
+    /** Asks the archive for new bots and reports the result. */
+    private void checkBots() {
+        Toast.makeText(this, R.string.cc_bots_checking, Toast.LENGTH_SHORT).show();
+        BotSync.check(
+                this,
+                true,
+                (updated, failed) ->
+                        Toast.makeText(
+                                        this,
+                                        failed
+                                                ? R.string.cc_bots_check_failed
+                                                : updated
+                                                        ? R.string.cc_bots_check_done
+                                                        : R.string.cc_bots_check_none,
+                                        Toast.LENGTH_LONG)
+                                .show());
+    }
+
     private void addRow(LinearLayout list, String icon, int titleRes, Class<?> destination) {
+        addRow(
+                list,
+                icon,
+                titleRes,
+                v -> startActivity(new Intent(MoreActivity.this, destination)));
+    }
+
+    private void addRow(LinearLayout list, String icon, int titleRes, View.OnClickListener click) {
         LinearLayout row = new LinearLayout(this);
         LinearLayout.LayoutParams params =
                 new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(56));
@@ -82,7 +112,7 @@ public class MoreActivity extends AppCompatActivity {
         chevron.setPadding(dp(10), 0, dp(16), 0);
         row.addView(chevron);
 
-        row.setOnClickListener(v -> startActivity(new Intent(MoreActivity.this, destination)));
+        row.setOnClickListener(click);
         list.addView(row);
     }
 

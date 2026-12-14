@@ -752,4 +752,9 @@
     <string name="cc_hint_thinking">Checking a move…</string>
     <string name="cc_hint_result">Hint: %1$s</string>
     <string name="cc_hint_unavailable">No hint available now</string>
+    <string name="cc_bots_check">Check for new bots</string>
+    <string name="cc_bots_checking">Checking the archive…</string>
+    <string name="cc_bots_check_done">New bots added</string>
+    <string name="cc_bots_check_none">No new bots</string>
+    <string name="cc_bots_check_failed">Could not reach the archive</string>
 </resources>

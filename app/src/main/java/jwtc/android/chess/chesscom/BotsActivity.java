@@ -13,6 +13,7 @@ import jwtc.android.chess.R;
 import jwtc.android.chess.bots.BotAvatars;
 import jwtc.android.chess.bots.BotCatalog;
 import jwtc.android.chess.bots.BotProfile;
+import jwtc.android.chess.bots.BotSync;
 
 /** Pick a bot from the archive grid and start a game against it. */
 public class BotsActivity extends AppCompatActivity {
@@ -67,6 +68,18 @@ public class BotsActivity extends AppCompatActivity {
         bindTime();
         bindSide();
         bindSelected();
+
+        BotSync.check(
+                this,
+                false,
+                (updated, failed) -> {
+                    if (!updated) {
+                        return;
+                    }
+                    bots = BotCatalog.load(this);
+                    adapter.refresh();
+                    bindSelected();
+                });
     }
 
     private void select(BotProfile bot) {
