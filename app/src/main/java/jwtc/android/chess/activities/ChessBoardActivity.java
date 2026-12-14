@@ -655,8 +655,6 @@ public abstract class ChessBoardActivity extends BaseActivity implements GameLis
         boolean moveSounds = prefs.getBoolean("moveSounds", false);
         if (switchSound != null) {
             switchSound.setChecked(moveSounds);
-        } else {
-            moveSounds = false;
         }
         sounds.setEnabled(moveSounds);
 
@@ -668,19 +666,15 @@ public abstract class ChessBoardActivity extends BaseActivity implements GameLis
             boolean showDrag = prefs.getBoolean("show_accessibility_drag_toggle", false);
             switchAccessibilityDrag.setVisibility(showDrag ? View.VISIBLE : View.GONE);
             switchAccessibilityDrag.setChecked(useAccessibilityDrag);
-        } else {
-            useAccessibilityDrag = false;
         }
         applySquareDragListeners();
 
         // TTS
         boolean moveToSpeech = prefs.getBoolean("moveToSpeech", false);
         if (switchMoveToSpeech != null) {
-            textToSpeech.setEnabled(moveToSpeech, prefs);
             switchMoveToSpeech.setChecked(moveToSpeech);
-        } else {
-            textToSpeech.setEnabled(false, prefs);
         }
+        textToSpeech.setEnabled(moveToSpeech, prefs);
         protectLastMoveSpeech = prefs.getBoolean("pref_protect_last_move_speech", false);
         fieldColorDescriptions = prefs.getBoolean("field_color_descriptions", false);
         announceLastMoveWhenOverEmptySquare =

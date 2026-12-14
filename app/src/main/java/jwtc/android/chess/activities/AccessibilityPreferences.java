@@ -22,6 +22,7 @@ import jwtc.android.chess.views.FixedDropdownView;
 public class AccessibilityPreferences extends ChessBoardActivity {
     private static final String TAG = "AccessibilityPreferences";
     private CheckBox checkBoxShowPiecesDescriptions,
+            checkBoxUseSpeech,
             checkBoxShowAccessibilityDrag,
             checkBoxFieldColorDescriptions,
             checkBoxLastMoveWhenOverEmptySquare,
@@ -52,6 +53,7 @@ public class AccessibilityPreferences extends ChessBoardActivity {
         checkBoxConfirmMoveEntry = findViewById(R.id.CheckBoxConfirmMoveEntry);
         checkBoxMoveEntry.setOnCheckedChangeListener(
                 (button, checked) -> checkBoxConfirmMoveEntry.setEnabled(checked));
+        checkBoxUseSpeech = findViewById(R.id.CheckBoxUseSpeech);
         checkBoxShowAccessibilityDrag = findViewById(R.id.CheckBoxShowAccessibilityDrag);
         checkBoxFieldColorDescriptions = findViewById(R.id.CheckBoxFieldColorDescriptions);
         checkBoxLastMoveWhenOverEmptySquare =
@@ -157,6 +159,7 @@ public class AccessibilityPreferences extends ChessBoardActivity {
 
         checkBoxShowPiecesDescriptions.setChecked(
                 prefs.getBoolean("show_pieces_descriptions", true));
+        checkBoxUseSpeech.setChecked(prefs.getBoolean("moveToSpeech", false));
 
         accessibilityDragDwellMs = prefs.getInt("accessibilityDragDelay", 300);
         accessibilityDragLastMoveDelayMs = prefs.getInt("accessibilityDragLastMoveDelay", 1000);
@@ -198,6 +201,7 @@ public class AccessibilityPreferences extends ChessBoardActivity {
         editor.putBoolean(MoveEntry.PREF_MOVE_ENTRY, checkBoxMoveEntry.isChecked());
         editor.putBoolean(MoveEntry.PREF_CONFIRM_MOVE_ENTRY, checkBoxConfirmMoveEntry.isChecked());
         editor.putBoolean("show_pieces_descriptions", checkBoxShowPiecesDescriptions.isChecked());
+        editor.putBoolean("moveToSpeech", checkBoxUseSpeech.isChecked());
         editor.putFloat("speechRate", sliderSpeechRate.getValue());
         editor.putFloat("speechPitch", sliderSpeechPitch.getValue());
         editor.putBoolean(

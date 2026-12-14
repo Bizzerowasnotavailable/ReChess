@@ -22,9 +22,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.switchmaterial.SwitchMaterial;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -40,20 +38,16 @@ import jwtc.android.chess.bots.BotStrength;
 import jwtc.android.chess.chesscom.BotsActivity;
 import jwtc.android.chess.chesscom.GameOverDialog;
 import jwtc.android.chess.chesscom.PlayOptionsDialog;
-import jwtc.android.chess.constants.PieceSets;
 import jwtc.android.chess.engine.EngineApi;
 import jwtc.android.chess.engine.EngineEvaluation;
 import jwtc.android.chess.engine.EngineListener;
 import jwtc.android.chess.engine.EngineSession;
 import jwtc.android.chess.engine.SearchLimit;
-import jwtc.android.chess.gamedatabase.GameSelectionActivity;
 import jwtc.android.chess.helpers.ActivityHelper;
-import jwtc.android.chess.helpers.Clipboard;
 import jwtc.android.chess.helpers.EinkMode;
 import jwtc.android.chess.helpers.GameStore;
 import jwtc.android.chess.helpers.MoveRecyclerAdapter;
 import jwtc.android.chess.helpers.ResultDialogListener;
-import jwtc.android.chess.links.LinkSharing;
 import jwtc.android.chess.moveintake.MoveCandidate;
 import jwtc.android.chess.moveintake.MoveIntake;
 import jwtc.android.chess.services.ClockListener;
@@ -78,17 +72,12 @@ public class PlayActivity extends ChessBoardActivity
                 MoveRecyclerAdapter.OnItemClickListener {
     private static final String TAG = "PlayActivity";
     private static final String STATE_EXTERNAL_IMPORT_HANDLED = "externalImportHandled";
-    public static final int REQUEST_SETUP = 1;
     public static final int REQUEST_OPEN = 2;
     public static final int REQUEST_GAME_SETTINGS = 3;
     public static final int REQUEST_FROM_QR_CODE = 4;
-    public static final int REQUEST_MENU = 5;
     public static final int REQUEST_CLOCK = 6;
     public static final int REQUEST_ECO = 7;
     public static final int REQUEST_RANDOM_FISCHER = 8;
-    public static final int REQUEST_SAVE_POSITION_TO_FILE = 10;
-    public static final int REQUEST_OPEN_POSITION_FILE = 11;
-    public static final int REQUEST_OPEN_GAME_FILE = 12;
     public static final int REQUEST_NEW_GAME = 13;
 
     private LocalClockApi localClock;
@@ -120,18 +109,15 @@ public class PlayActivity extends ChessBoardActivity
             textViewBlackPlayer,
             textViewWhiteClockTIme,
             textViewBlackClockTime;
-    private TextView textViewLastMove, textViewEco;
+    private TextView textViewLastMove;
     private TextView textViewInfoBalloon;
-    private MaterialButton buttonEco;
-    private SwitchMaterial switchBlindfold, switchFlip, switchMinimal;
     private MoveRecyclerAdapter moveAdapter;
     private RecyclerView historyRecyclerView;
     private PopupWindow popupWindowInfoBalloon;
-    private View boardTopLayout, boardBottomLayout, layoutHistory, layoutEco;
+    private View boardTopLayout, boardBottomLayout, layoutHistory;
     private View layoutBotBubble;
     private ImageView imageGameBotBubble;
     private TextView textGameBotBubble;
-    private MenuDialog playMenuDialog;
 
     private MoveEntry moveEntry;
 
@@ -165,11 +151,6 @@ public class PlayActivity extends ChessBoardActivity
 
         localClock.addListener(this);
 
-        // init shared views before aftercreate
-        switchSound = findViewById(R.id.SwitchSound);
-        switchMoveToSpeech = findViewById(R.id.SwitchSpeech);
-        switchAccessibilityDrag = findViewById(R.id.SwitchAccessibilityDrag);
-
         afterCreate();
 
         moveEntry = new MoveEntry(this);
@@ -180,17 +161,9 @@ public class PlayActivity extends ChessBoardActivity
         boardTopLayout = findViewById(R.id.play_board_top);
         boardBottomLayout = findViewById(R.id.play_board_bottom);
         layoutHistory = findViewById(R.id.LayoutHistory);
-        layoutEco = findViewById(R.id.LayoutEco);
 
         initBoardLayoutSizing(
                 rootLayout, boardAreaLayout, controlsLayout, boardTopLayout, boardBottomLayout);
-
-        chessBoardView.setNextFocusRightId(R.id.ButtonMenu);
-
-        playMenuDialog = new MenuDialog(this, this, REQUEST_MENU, R.array.play_menu);
-
-        MaterialButton buttonMenu = findViewById(R.id.ButtonMenu);
-        buttonMenu.setOnClickListener(v -> playMenuDialog.show());
 
         layoutBotBubble = findViewById(R.id.LayoutBotBubble);
         imageGameBotBubble = findViewById(R.id.ImageGameBotBubble);
@@ -263,37 +236,6 @@ public class PlayActivity extends ChessBoardActivity
         capturedWhitePieces = topPieces;
 
         textViewLastMove = findViewById(R.id.TextViewLastMove);
-        buttonEco = findViewById(R.id.ButtonEco);
-        textViewEco = findViewById(R.id.TextViewEco);
-        textViewWhitePieces = findViewById(R.id.TextViewWhitePieces);
-        textViewBlackPieces = findViewById(R.id.TextViewBlackPieces);
-        switchBlindfold = findViewById(R.id.SwitchBlindfold);
-        switchBlindfold.setOnCheckedChangeListener(
-                (buttonView, isChecked) -> {
-                    if (switchBlindfold.isChecked()) {
-                        PieceSets.selectedBlindfoldMode = PieceSets.BLINDFOLD_HIDE_PIECES;
-                    } else {
-                        PieceSets.selectedBlindfoldMode = PieceSets.BLINDFOLD_SHOW_PIECES;
-                    }
-                    chessBoardView.invalidatePieces();
-                    rebuildBoard();
-                    applyCapturedPiecesVisibility();
-                    capturedWhitePieces.invalidatePieces();
-                    capturedBlackPieces.invalidatePieces();
-                });
-
-        switchFlip = findViewById(R.id.SwitchFlip);
-        switchFlip.setOnCheckedChangeListener(
-                (buttonView, isChecked) -> {
-                    flipBoard = switchFlip.isChecked();
-                    updateBoardRotation();
-                });
-
-        switchMinimal = findViewById(R.id.SwitchMinimal);
-        switchMinimal.setOnCheckedChangeListener(
-                (buttonView, isChecked) -> {
-                    switchMinimal(isChecked);
-                });
 
         historyRecyclerView = findViewById(R.id.HistoryRecyclerView);
 
@@ -353,19 +295,13 @@ public class PlayActivity extends ChessBoardActivity
         engineSession = EngineSession.forPlay(this, gameApi, this);
 
         lGameID = prefs.getLong("game_id", 0);
+        flipBoard = prefs.getBoolean("flipBoard", false);
 
         updateClockByPrefs(false, prefs.getInt("clockActivePlayer", gameApi.getTurn()));
         updateGameSettingsByPrefs();
         bindBotBubble();
 
-        flipBoard = prefs.getBoolean("flipBoard", false);
-        switchFlip.setChecked(flipBoard);
-        switchBlindfold.setChecked(false);
-        switchMinimal.setChecked(prefs.getBoolean("minimal", false));
-        switchMinimal(switchMinimal.isChecked());
         applyCapturedPiecesVisibility();
-
-        buttonEco.setEnabled(false);
 
         if (!externalImportHandled
                 && ((Intent.ACTION_SEND.equals(action) && type != null) || uri != null)) {
@@ -445,13 +381,8 @@ public class PlayActivity extends ChessBoardActivity
     }
 
     private void applyCapturedPiecesVisibility() {
-        boolean showCapturedPieces = getPrefs().getBoolean("showCapturedPieces", true);
-        boolean blindfoldEnabled = switchBlindfold != null && switchBlindfold.isChecked();
-
-        int visibility = showCapturedPieces ? View.VISIBLE : View.GONE;
-        if (blindfoldEnabled) {
-            visibility = View.INVISIBLE;
-        }
+        int visibility =
+                getPrefs().getBoolean("showCapturedPieces", true) ? View.VISIBLE : View.GONE;
 
         topPieces.setVisibility(visibility);
         bottomPieces.setVisibility(visibility);
@@ -489,7 +420,6 @@ public class PlayActivity extends ChessBoardActivity
         editor.putInt("clockActivePlayer", localClock.getActivePlayer());
         editor.putLong("clockStartTime", gameApi.isEnded() ? 0 : pauseTime);
         editor.putBoolean("flipBoard", flipBoard);
-        editor.putBoolean("minimal", switchMinimal.isChecked());
 
         editor.commit();
     }
@@ -528,34 +458,6 @@ public class PlayActivity extends ChessBoardActivity
                     editor.putInt("boardNum", 0);
                     editor.putString("FEN", contents);
                     editor.putString("game_pgn", null);
-                    editor.commit();
-                }
-            } else if (requestCode == REQUEST_SAVE_POSITION_TO_FILE) {
-                if (uri != null) {
-                    saveToFile(uri, gameApi.getFEN());
-                }
-            } else if (requestCode == REQUEST_OPEN_POSITION_FILE) {
-                if (uri != null) {
-                    String sFEN = readInputStream(uri, 1000);
-                    Log.d(TAG, "got FEN " + sFEN);
-
-                    SharedPreferences.Editor editor = this.getPrefs().edit();
-                    editor.putLong("game_id", 0);
-                    editor.putInt("boardNum", 0);
-                    editor.putString("FEN", sFEN);
-                    editor.putString("game_pgn", null);
-                    editor.commit();
-                }
-            } else if (requestCode == REQUEST_OPEN_GAME_FILE) {
-                if (uri != null) {
-                    String sPGN = readInputStream(uri, GameApi.MAX_PGN_SIZE);
-                    Log.d(TAG, "got PGN " + sPGN);
-
-                    SharedPreferences.Editor editor = this.getPrefs().edit();
-                    editor.putLong("game_id", 0);
-                    editor.putInt("boardNum", 0);
-                    editor.putString("FEN", null);
-                    editor.putString("game_pgn", sPGN);
                     editor.commit();
                 }
             }
@@ -776,7 +678,8 @@ public class PlayActivity extends ChessBoardActivity
                         new PlayOptionsDialog.Actions() {
                             @Override
                             public void flipBoard() {
-                                switchFlip.setChecked(!switchFlip.isChecked());
+                                flipBoard = !flipBoard;
+                                updateBoardRotation();
                             }
 
                             @Override
@@ -974,7 +877,6 @@ public class PlayActivity extends ChessBoardActivity
         updateTurnSwitchers();
         updatePlayers();
         updateClockViews();
-        updateEco();
         maybeShowGameOver();
     }
 
@@ -1057,44 +959,6 @@ public class PlayActivity extends ChessBoardActivity
                 player.isEmpty() || "?".equals(player) || "unknown".equalsIgnoreCase(player)
                         ? View.INVISIBLE
                         : View.VISIBLE);
-    }
-
-    protected void updateEco() {
-        String ecoName = ecoService.getEcoNameByHash(gameApi.getHashKey());
-        JSONArray jArray = ecoService.getAvailable();
-        Log.d(TAG, "eco by hash " + ecoName + " :: " + jArray.length());
-
-        if (ecoName == null && jArray.length() > 0) {
-            ecoName = "ECO Openings";
-        }
-
-        if (ecoName == null) {
-            buttonEco.setEnabled(false);
-            textViewEco.setText("");
-        } else {
-            textViewEco.setText(ecoName);
-
-            if (jArray != null && jArray.length() > 0) {
-                final String title = ecoName;
-                buttonEco.setEnabled(true);
-                buttonEco.setOnClickListener(
-                        new View.OnClickListener() {
-                            @Override
-                            public void onClick(View v) {
-                                EcoDialog dialog =
-                                        new EcoDialog(
-                                                PlayActivity.this,
-                                                PlayActivity.this,
-                                                REQUEST_ECO,
-                                                title,
-                                                jArray);
-                                dialog.show();
-                            }
-                        });
-            } else {
-                buttonEco.setEnabled(false);
-            }
-        }
     }
 
     protected void updateCapturedPieces() {
@@ -1222,73 +1086,6 @@ public class PlayActivity extends ChessBoardActivity
     @Override
     public void OnDialogResult(int requestCode, Bundle data) {
         switch (requestCode) {
-            case REQUEST_MENU:
-                Intent intent;
-                String item = data.getString("item");
-
-                if (item.equals(getString(R.string.menu_game_settings))) {
-                    GameSettingsDialog settingsDialog =
-                            new GameSettingsDialog(
-                                    this,
-                                    this,
-                                    REQUEST_GAME_SETTINGS,
-                                    getPrefs(),
-                                    !gameApi.variant().supportsOexEngine());
-                    settingsDialog.show();
-                } else if (item.equals(getString(R.string.menu_new))) {
-                    new NewGameDialog(this, this, REQUEST_NEW_GAME, getPrefs()).show();
-                } else if (item.equals(getString(R.string.menu_setup))) {
-                    intent = new Intent();
-                    intent.setClass(
-                            PlayActivity.this, jwtc.android.chess.setup.SetupActivity.class);
-                    startActivityForResult(intent, REQUEST_SETUP);
-                } else if (item.equals(getString(R.string.menu_analyse_game))) {
-                    intent = new Intent(this, AnalyzeActivity.class);
-                    intent.putExtra(AnalyzeActivity.EXTRA_PGN, gameApi.exportFullPGN());
-                    startActivity(intent);
-                } else if (item.equals(getString(R.string.share_chess_link))) {
-                    LinkSharing.show(this, gameApi);
-                } else if (item.equals(getString(R.string.menu_save_game))) {
-                    saveGame();
-                } else if (item.equals(getString(R.string.menu_load_game))) {
-                    intent = new Intent();
-                    intent.setClass(PlayActivity.this, GameSelectionActivity.class);
-                    startActivity(intent);
-                } else if (item.equals(getString(R.string.menu_set_clock))) {
-                    final ClockDialog menuDialog =
-                            new ClockDialog(this, this, REQUEST_CLOCK, getPrefs());
-                    menuDialog.show();
-                } else if (item.equals(getString(R.string.menu_fromclip))) {
-                    String s = Clipboard.getStringFromClipboard(this);
-                    if (gameApi.loadPGN(s)) {
-                        lGameID = 0;
-                    } else {
-                        if (gameApi.initFEN(s, true)) {
-                            lGameID = 0;
-                        }
-                    }
-                } else if (item.equals(getString(R.string.menu_clip_pgn))) {
-                    copyGameToClipboard();
-                } else if (item.equals(getString(R.string.menu_save_game_to_file))) {
-                    startSaveGameToFile();
-                } else if (item.equals(getString(R.string.menu_save_position_to_file))) {
-                    startIntentForSaveDocument(
-                            "application/x-chess-fen",
-                            "position.fen",
-                            REQUEST_SAVE_POSITION_TO_FILE);
-                } else if (item.equals(getString(R.string.menu_open_position_file))) {
-                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-                    i.addCategory(Intent.CATEGORY_OPENABLE);
-                    i.setType("*/*");
-                    startActivityForResult(i, REQUEST_OPEN_POSITION_FILE);
-                } else if (item.equals(getString(R.string.menu_open_game))) {
-                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-                    i.addCategory(Intent.CATEGORY_OPENABLE);
-                    i.setType("*/*");
-                    startActivityForResult(i, REQUEST_OPEN_GAME_FILE);
-                }
-
-                break;
             case REQUEST_CLOCK:
                 updateClockByPrefs(false, localClock.getActivePlayer());
                 gameApi.resetForfeitTime();
@@ -1323,7 +1120,7 @@ public class PlayActivity extends ChessBoardActivity
                 break;
 
             case REQUEST_ECO:
-                item = data.getString("item");
+                String item = data.getString("item");
                 MoveResolver.SanMove move = MoveResolver.san(gameApi.legalMoves(), item);
                 if (move != null) {
                     offerMove(MoveCandidate.resolved(move.move.packed));
@@ -1453,22 +1250,6 @@ public class PlayActivity extends ChessBoardActivity
         capturedWhitePieces = isRotated ? bottomPieces : topPieces;
 
         updateGUI();
-    }
-
-    protected void switchMinimal(boolean minimal) {
-        minimalControls = minimal;
-        boardTopLayout.setVisibility(minimal ? View.GONE : View.VISIBLE);
-        boardBottomLayout.setVisibility(minimal ? View.GONE : View.VISIBLE);
-        layoutHistory.setVisibility(minimal ? View.GONE : View.VISIBLE);
-        layoutEco.setVisibility(minimal ? View.GONE : View.VISIBLE);
-        switchBlindfold.setVisibility(minimal ? View.GONE : View.VISIBLE);
-        switchFlip.setVisibility(minimal ? View.GONE : View.VISIBLE);
-        // INVISIBLE, not GONE: this is the stretched column of the controls row
-        // (stretchColumns="0"), so removing it collapses the row and drags the
-        // menu button in from the right edge. It costs no height either way, the
-        // row is already as tall as the buttons.
-        textViewLastMove.setVisibility(minimal ? View.INVISIBLE : View.VISIBLE);
-        requestBoardLayoutSizingUpdate();
     }
 
     protected void updateGameSettingsByPrefs() {
