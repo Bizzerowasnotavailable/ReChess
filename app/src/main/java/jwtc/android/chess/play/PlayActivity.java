@@ -24,10 +24,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
+import java.util.Random;
 import jwtc.android.chess.R;
 import jwtc.android.chess.activities.ChessBoardActivity;
 import jwtc.android.chess.analyze.AnalyzeActivity;
+import jwtc.android.chess.bots.BotOpponent;
+import jwtc.android.chess.bots.BotStrength;
 import jwtc.android.chess.constants.PieceSets;
 import jwtc.android.chess.engine.EngineApi;
 import jwtc.android.chess.engine.EngineListener;
@@ -52,6 +56,7 @@ import jwtc.android.chess.views.CapturedCountView;
 import jwtc.android.chess.views.ChessPieceView;
 import jwtc.android.chess.views.ChessPiecesStackView;
 import jwtc.chess.GameRecord;
+import jwtc.chess.LegalMove;
 import jwtc.chess.MoveResolver;
 import jwtc.chess.Variant;
 import jwtc.chess.board.BoardConstants;
@@ -81,6 +86,8 @@ public class PlayActivity extends ChessBoardActivity
     private EngineSession engineSession;
     private boolean enginePausedForHistory;
     private SearchLimit searchLimit = SearchLimit.millis(1000);
+    private BotOpponent botOpponent;
+    private final Random botRandom = new Random();
     private EcoService ecoService;
     private long lGameID;
     private boolean externalImportHandled;
@@ -544,10 +551,25 @@ public class PlayActivity extends ChessBoardActivity
         toggleEngineProgress(false);
         hideInfoBalloon();
 
-        gameApi.move(move, duckMove);
+        gameApi.move(botMove(move, duckMove), duckMove);
         highlightedPositions.clear();
 
         updateGUI();
+    }
+
+    /** Replaces the engine's choice with a random legal move for weaker bots. */
+    private int botMove(int engineMove, int duckMove) {
+        if (botOpponent == null
+                || duckMove != -1
+                || !gameApi.variant().hasOpeningBook()
+                || botRandom.nextInt(100) >= botOpponent.strength().blunderPercent) {
+            return engineMove;
+        }
+        List<LegalMove> legal = gameApi.legalMoves();
+        if (legal.isEmpty()) {
+            return engineMove;
+        }
+        return legal.get(botRandom.nextInt(legal.size())).packed;
     }
 
     @Override
@@ -707,6 +729,12 @@ public class PlayActivity extends ChessBoardActivity
     protected void updatePlayers() {
         updatePlayerView(textViewWhitePlayer, gameApi.getWhite());
         updatePlayerView(textViewBlackPlayer, gameApi.getBlack());
+        if (vsCPU && botOpponent != null) {
+            TextView view =
+                    myTurn == BoardConstants.WHITE ? textViewBlackPlayer : textViewWhitePlayer;
+            view.setText(botOpponent.displayName());
+            view.setVisibility(View.VISIBLE);
+        }
     }
 
     private void updatePlayerView(TextView view, String name) {
@@ -1134,6 +1162,8 @@ public class PlayActivity extends ChessBoardActivity
         vsCPU = prefs.getBoolean("opponent", true);
         myTurn = prefs.getBoolean("myTurn", true) ? 1 : 0;
 
+        botOpponent = vsCPU ? BotOpponent.load(this, prefs.getString("botId", "")) : null;
+
         updateActiveEngine();
 
         int mode = prefs.getInt("levelMode", EngineApi.LEVEL_TIME);
@@ -1215,16 +1245,39 @@ public class PlayActivity extends ChessBoardActivity
                 && (gameApi.getDuckPos() == -1
                         || gameApi.getDuckPos() != -1 && gameApi.getMyDuckPos() != -1)) {
 
+            if (botOpponent != null && gameApi.variant().hasOpeningBook()) {
+                String bookMove = botOpponent.bookMove(gameApi.getFEN(), botRandom);
+                if (bookMove != null) {
+                    for (LegalMove move : gameApi.legalMoves()) {
+                        if (move.coordinate.equals(bookMove)) {
+                            gameApi.move(move.packed, -1);
+                            return;
+                        }
+                    }
+                }
+            }
+
             ArrayList<Integer> moves = ecoService.getAvailableMoves();
 
-            if (gameApi.variant().hasOpeningBook() && moves.size() > 0) {
+            if (botOpponent == null && gameApi.variant().hasOpeningBook() && moves.size() > 0) {
                 int r = (int) (Math.random() * moves.size());
                 Log.d(TAG, "Eco moves " + moves.size() + ", " + r);
                 gameApi.move(moves.get(r), -1);
             } else {
-                engineSession.play(searchLimit);
+                engineSession.play(botSearchLimit());
             }
         }
+    }
+
+    /** The search limit for the selected bot, or the user's own limit without one. */
+    private SearchLimit botSearchLimit() {
+        if (botOpponent == null) {
+            return searchLimit;
+        }
+        BotStrength strength = botOpponent.strength();
+        return strength.depth > 0
+                ? SearchLimit.ply(strength.depth)
+                : SearchLimit.millis(strength.millis);
     }
 
     protected void showInfoBalloon(View anchor) {

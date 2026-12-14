@@ -42,6 +42,19 @@
         style="@style/MyFormContainer"
         android:layout_width="match_parent">
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/ButtonPickBot"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/compact_control_gap"
+            android:text="@string/bots_choose_opponent" />
+    </FrameLayout>
+
+    <FrameLayout
+        style="@style/MyFormContainer"
+        android:layout_width="match_parent">
+
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/ToggleColorGroup"
             android:layout_width="match_parent"

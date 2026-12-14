@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import java.util.ArrayList;
@@ -13,6 +14,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import jwtc.android.chess.R;
+import jwtc.android.chess.bots.BotCatalog;
+import jwtc.android.chess.bots.BotProfile;
 import jwtc.android.chess.engine.EngineApi;
 import jwtc.android.chess.engine.OexEngine;
 import jwtc.android.chess.engine.oex.OexEngineDescriptor;
@@ -24,6 +27,7 @@ import jwtc.android.chess.views.FixedDropdownView;
 public class GameSettingsDialog extends MaterialResultDialog<Bundle> {
     private OexEngine capabilityProbe;
     private int probeGeneration;
+    private String botId;
     private String eloEngineId;
     private List<Integer> eloChoices = new ArrayList<>();
     private final Map<String, Integer> eloValues = new HashMap<>();
@@ -147,6 +151,20 @@ public class GameSettingsDialog extends MaterialResultDialog<Bundle> {
 
         toggleColor.check(playAsWhite ? R.id.radioWhite : R.id.radioBlack);
 
+        final MaterialButton buttonBot = findViewById(R.id.ButtonPickBot);
+        botId = prefs.getString("botId", "");
+        updateBotButton(buttonBot);
+        buttonBot.setOnClickListener(
+                v ->
+                        new BotPickerDialog(
+                                        context,
+                                        botId,
+                                        bot -> {
+                                            botId = bot == null ? "" : bot.id;
+                                            updateBotButton(buttonBot);
+                                        })
+                                .show());
+
         final List<EngineOption> engineOptions = new ArrayList<>();
         final List<String> engineLabels = new ArrayList<>();
 
@@ -259,6 +277,7 @@ public class GameSettingsDialog extends MaterialResultDialog<Bundle> {
                         }
                         editor.putString("engineBackend", selectedOption.backend);
                         editor.putString("oexEngineId", selectedOption.oexEngineId);
+                        editor.putString("botId", botId);
 
                         editor.putInt(
                                 "levelMode",
@@ -302,6 +321,18 @@ public class GameSettingsDialog extends MaterialResultDialog<Bundle> {
                         dismiss();
                     }
                 });
+    }
+
+    private void updateBotButton(MaterialButton button) {
+        BotProfile bot = BotCatalog.find(getContext(), botId);
+        button.setText(
+                bot == null
+                        ? getContext().getString(R.string.bots_choose_opponent)
+                        : getContext()
+                                .getString(
+                                        R.string.bots_current_opponent,
+                                        bot.name,
+                                        bot.ratingLabel()));
     }
 
     private static class EngineOption {

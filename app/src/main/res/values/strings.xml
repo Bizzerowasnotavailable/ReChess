@@ -292,6 +292,13 @@
     <string name="options_play_white">White</string>
     <string name="options_quiescent_off">Quiescence search off</string>
     <string name="options_quiescent_on">Quiescence search on</string>
+    <string name="bots_choose_opponent">Choose opponent</string>
+    <string name="bots_current_opponent">Opponent: %1$s (%2$s)</string>
+    <string name="bots_generic_computer">Use generic computer</string>
+    <string name="bots_row_description">%1$s, rating %2$s</string>
+    <string name="bots_row_meta">Rating %1$s · %2$s</string>
+    <string name="bots_search_hint">Search bots</string>
+    <string name="title_pick_bot">Pick opponent</string>
     <string name="pgntool_delete_item_count">Items to delete: %1$d</string>
     <string name="pgntool_confirm_delete_games">Delete all games, including studies, from the game database?</string>
     <string name="pgntool_confirm_delete_practice">Delete all practice positions?</string>

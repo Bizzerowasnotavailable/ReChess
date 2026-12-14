@@ -4,8 +4,11 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import jwtc.android.chess.R;
+import jwtc.android.chess.bots.BotCatalog;
+import jwtc.android.chess.bots.BotProfile;
 import jwtc.android.chess.helpers.MaterialResultDialog;
 import jwtc.android.chess.helpers.ResultDialogListener;
 import jwtc.chess.Variant;
@@ -30,6 +33,20 @@ public class NewGameDialog extends MaterialResultDialog<Bundle> {
         MaterialButtonToggleGroup toggleOpponent = findViewById(R.id.ToggleOpponentGroup);
         MaterialButtonToggleGroup toggleColor = findViewById(R.id.ToggleColorGroup);
         MaterialButtonToggleGroup toggleVariant = findViewById(R.id.ToggleVariantGroup);
+        MaterialButton buttonBot = findViewById(R.id.ButtonPickBot);
+
+        final String[] botId = {prefs.getString("botId", "")};
+        updateBotButton(buttonBot, botId[0]);
+        buttonBot.setOnClickListener(
+                v ->
+                        new BotPickerDialog(
+                                        context,
+                                        botId[0],
+                                        bot -> {
+                                            botId[0] = bot == null ? "" : bot.id;
+                                            updateBotButton(buttonBot, botId[0]);
+                                        })
+                                .show());
 
         toggleOpponent.check(
                 prefs.getBoolean("opponent", true) ? R.id.radioAndroid : R.id.radioHuman);
@@ -46,6 +63,7 @@ public class NewGameDialog extends MaterialResultDialog<Bundle> {
                                     toggleOpponent.getCheckedButtonId() == R.id.radioAndroid)
                             .putBoolean(
                                     "myTurn", toggleColor.getCheckedButtonId() == R.id.radioWhite)
+                            .putString("botId", botId[0])
                             .putString(PREF_VARIANT, variant.name())
                             .remove(LEGACY_PREF_VARIANT)
                             .remove(LEGACY_PREF_CHESS960)
@@ -57,6 +75,18 @@ public class NewGameDialog extends MaterialResultDialog<Bundle> {
                     dismiss();
                 });
         setNegativeButton(R.string.button_cancel, v -> dismiss());
+    }
+
+    private void updateBotButton(MaterialButton button, String id) {
+        BotProfile bot = BotCatalog.find(getContext(), id);
+        button.setText(
+                bot == null
+                        ? getContext().getString(R.string.bots_choose_opponent)
+                        : getContext()
+                                .getString(
+                                        R.string.bots_current_opponent,
+                                        bot.name,
+                                        bot.ratingLabel()));
     }
 
     private static Variant savedVariant(SharedPreferences prefs) {
