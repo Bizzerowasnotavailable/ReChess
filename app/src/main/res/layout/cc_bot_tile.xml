@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="4dp">
+
+    <ImageView
+        android:id="@+id/ImageBotTile"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@drawable/cc_tile"
+        android:contentDescription="@string/cc_bots"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/TextBotTileName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="@color/ccText"
+        android:textSize="10sp" />
+</LinearLayout>

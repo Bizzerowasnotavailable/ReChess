@@ -18,6 +18,16 @@ A free, open-source chess app — no ads, just chess.
 - Supports the **Open Exchange Protocol (OEX)**, letting you plug in third-party chess engines
 - **Offline bot opponents** (fork feature): 256 archived Chess.com bots, with their avatars, ratings and opening books
 
+## Look and feel
+
+The fork opens on a dark home screen in the style of Chess.com: a puzzle card, a bot card, three stat cards, a row of bot avatars, one green **Play** button and a bottom bar.
+
+- **Play** opens **New Game**. Pick a time control, then **Start Game** against the selected bot, or use **Play a Friend** for two players on one device.
+- **Play Bots** opens the bot grid. Bots are grouped by archive group. Tap one to see its line, then press **Play** to start a game. Pick White or Black next to the clock.
+- **Puzzles**, **Learn** and **Watch** open the puzzle collection, endgame practice and your saved games.
+- **More** opens the original start screen, so every old screen is still one tap away.
+
+The board, analysis and database screens keep their original look for now.
 
 ## Dictating moves
 

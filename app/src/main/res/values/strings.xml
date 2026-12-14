@@ -708,4 +708,35 @@
     <string name="no_captured_white_pieces">No captured white pieces</string>
     <string name="no_captured_black_pieces">No captured black pieces</string>
     <string name="captured_piece_count">%1$s: %2$d</string>
+
+    <!-- Chess.com-style home, new game and bots screens. -->
+    <string name="cc_home">Home</string>
+    <string name="cc_puzzles">Puzzles</string>
+    <string name="cc_learn">Learn</string>
+    <string name="cc_watch">Watch</string>
+    <string name="cc_more">More</string>
+    <string name="cc_bots">Bots</string>
+    <string name="cc_stats">Stats</string>
+    <string name="cc_play">Play</string>
+    <string name="cc_solve">Solve!</string>
+    <string name="cc_view_all">View all</string>
+    <string name="cc_puzzle_subtitle">Mate in two</string>
+    <string name="cc_mate_in_two">Mate in two</string>
+    <string name="cc_practice">Practice</string>
+    <string name="cc_endgames">Endgames</string>
+    <string name="cc_play_bot">Play a bot</string>
+    <string name="cc_saved_games">Saved games</string>
+    <string name="cc_back">Back</string>
+    <string name="cc_new_game">New Game</string>
+    <string name="cc_start_game">Start Game</string>
+    <string name="cc_play_friend">Play a Friend</string>
+    <string name="cc_play_bots">Play Bots</string>
+    <string name="cc_time_control">Time control</string>
+    <string name="cc_minutes">%1$d min</string>
+    <string name="cc_white">♔ White</string>
+    <string name="cc_black">♚ Black</string>
+    <string name="cc_bot_speech_fallback">Let\'s sit back and enjoy a long game together.</string>
+    <string name="cc_bot_group_count">%1$s %2$d</string>
+    <string name="cc_new_game_vs">Opponent: %1$s</string>
+    <string name="cc_new_game_vs_computer">Opponent: computer</string>
 </resources>

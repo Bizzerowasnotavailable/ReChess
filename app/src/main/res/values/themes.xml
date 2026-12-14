@@ -1,5 +1,48 @@
 <resources>
 
+    <!--
+        Chess.com-style screens: black page, dark cards, one green action
+        colour. Kept apart from ChessTheme so the board and the dialogs keep
+        their current look until each screen is moved over on purpose.
+    -->
+    <style name="ChessComTheme" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/ccBackground</item>
+        <item name="android:statusBarColor">@color/ccBackground</item>
+        <item name="android:navigationBarColor">@color/ccBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/ccGreen</item>
+        <item name="colorOnPrimary">@color/ccGreenText</item>
+        <item name="colorSecondary">@color/ccGreen</item>
+        <item name="colorOnSecondary">@color/ccGreenText</item>
+        <item name="colorSurface">@color/ccCard</item>
+        <item name="colorOnSurface">@color/ccText</item>
+        <item name="colorOnBackground">@color/ccText</item>
+        <item name="colorSurfaceVariant">@color/ccSurface</item>
+        <item name="colorOnSurfaceVariant">@color/ccTextDim</item>
+        <item name="android:textColorPrimary">@color/ccText</item>
+        <item name="android:textColorSecondary">@color/ccTextDim</item>
+        <item name="materialButtonStyle">@style/ChessComGreenButton</item>
+        <item name="materialAlertDialogTheme">@style/ChessComDialogTheme</item>
+    </style>
+
+    <style name="ChessComGreenButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/ccGreen</item>
+        <item name="android:textColor">@color/ccGreenText</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="rippleColor">@color/ccGreenDark</item>
+    </style>
+
+    <style name="ChessComDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/ccCard</item>
+        <item name="colorOnSurface">@color/ccText</item>
+        <item name="colorPrimary">@color/ccGreen</item>
+        <item name="android:textColorPrimary">@color/ccText</item>
+        <item name="android:textColorSecondary">@color/ccTextDim</item>
+    </style>
+
     <style name="ChessTheme" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="chessStartTileBackground">@drawable/start_item_background</item>
         <item name="chessStartIconBackground">@drawable/start_item_icon_background</item>

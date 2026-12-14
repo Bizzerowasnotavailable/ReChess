@@ -26,4 +26,22 @@
     -->
     <color name="einkBoardDark">#bbbbbb</color>
     <color name="pieceStackBackground">@android:color/transparent</color>
+
+    <!--
+        Dark palette for the home, new game and bots screens. Black page, near
+        black cards and the green the reference screens use for the main action.
+    -->
+    <color name="ccBackground">#000000</color>
+    <color name="ccSurface">#1b1b1b</color>
+    <color name="ccCard">#262626</color>
+    <color name="ccTile">#1f1f1f</color>
+    <color name="ccStroke">#3a3a3a</color>
+    <color name="ccGreen">#81b64c</color>
+    <color name="ccGreenDark">#6a9a3e</color>
+    <color name="ccGreenText">#ffffff</color>
+    <color name="ccText">#ffffff</color>
+    <color name="ccTextDim">#a9a9a9</color>
+    <color name="ccYellow">#e8b93e</color>
+    <color name="ccBubble">#f2f2f2</color>
+    <color name="ccBubbleText">#111111</color>
 </resources>
