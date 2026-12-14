@@ -34,7 +34,6 @@ import jwtc.android.chess.helpers.EinkMode;
 import jwtc.android.chess.helpers.HapticFeedback;
 import jwtc.android.chess.helpers.MagnifyingDragShadowBuilder;
 import jwtc.android.chess.helpers.Sounds;
-import jwtc.android.chess.links.LinkSharing;
 import jwtc.android.chess.moveintake.DefaultMoveIntake;
 import jwtc.android.chess.moveintake.MoveCandidate;
 import jwtc.android.chess.moveintake.MoveIntake;
@@ -353,16 +352,6 @@ public abstract class ChessBoardActivity extends BaseActivity implements GameLis
 
     public void afterCreate() {
         Log.d(TAG, " afterCreate");
-        View shareBoard = findViewById(R.id.ButtonShareBoard);
-        if (shareBoard != null) {
-            shareBoard.setOnClickListener(
-                    v -> {
-                        if (gameApi != null) {
-                            LinkSharing.show(this, gameApi);
-                        }
-                    });
-        }
-
         chessBoardView = findViewById(R.id.includeboard);
 
         if (switchSound != null) {

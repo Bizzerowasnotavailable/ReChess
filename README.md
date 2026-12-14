@@ -1,158 +1,108 @@
-# Chess for Android — ReChess fork
+# ReChess
 
-> **This is a custom fork.** It is based on [Chess for Android](https://github.com/jcarolus/android-chess) by Jeroen Carolus. The original app is MIT-licensed; see [License.md](License.md). This fork adds offline bot opponents built from an archived collection of Chess.com bots. It is a personal, non-commercial project. It is not affiliated with, endorsed by, or sponsored by Chess.com.
+A free, offline chess app for Android, made as a fan fork of
+[Chess for Android](https://github.com/jcarolus/android-chess) by Jeroen Carolus.
 
-A free, open-source chess app — no ads, just chess.
+ReChess plays the way the familiar online chess apps look: a dark home screen, one green
+action button, and a red and green board. Everything runs on the phone. There is no account,
+no network game and no chat.
+
+> **This is a custom fork.** It is not affiliated with, endorsed by or sponsored by
+> Chess.com. Bot names and artwork belong to Chess.com, LLC. See
+> [Credits and rights](#credits-and-rights).
+
+## Download
+
+Get the latest signed APK from the [releases page](https://github.com/Bizzerowasnotavailable/ReChess/releases/latest).
+
+The APK is signed with the ReChess key, so new builds install over the old one.
+The app id is `com.bizzero.rechess`.
 
 ## Features
 
-- Standard chess, Chess 960, Duck chess
-- Mate in two collection
-- Offline play only. Online play was removed from this fork.
-- Cast the board to your Chromecast device
-- ECO opening explorer
-- Local game database with search
-- Screen reader support via TalkBack
-- Type or dictate moves in Play, Hotspot Board, Lichess games, and Lichess puzzles
-- Manual board setup mode
-- Supports the **Open Exchange Protocol (OEX)**, letting you plug in third-party chess engines
-- **Offline bot opponents** (fork feature): 256 archived Chess.com bots, with their avatars, ratings and opening books
+- **256 offline bot opponents** with avatars, ratings and opening books
+- Play in person on one phone, or over the local WiFi board
+- Standard chess, Chess 960 and Duck chess
+- Mate in two puzzles and endgame practice
+- Local game database, saved games and studies
+- Opening explorer (ECO)
+- Screen reader support, move dictation, e-ink theme
+- Open Exchange Protocol support for third-party engines
 
-## Look and feel
+## The screens
 
-The fork opens on a dark home screen in the style of Chess.com: a puzzle card, a bot card, three stat cards, a row of bot avatars, one green **Play** button and a bottom bar.
+**Home** has a puzzle card, a bot card, three stat cards, a row of bot avatars and one
+green **Play** button. The bottom bar opens Puzzles, Learn, Watch (saved games) and More.
 
-- **Play** opens **New Game**. Pick a time control, then **Start Game** against the selected bot. **Play a Friend** opens the WiFi board for a match over the local network. **Play in Person** starts a two-player game on one device.
-- **Play Bots** opens the bot grid. Bots are grouped by archive group. Tap one to see its line, then press **Play** to start a game. Pick White or Black next to the clock.
-- **Puzzles**, **Learn** and **Watch** open the puzzle collection, endgame practice and your saved games.
-- **More** opens saved games, studies, the WiFi board, the board settings and the accessibility settings.
+**New Game** has a time control (1, 3, 5, 10, 15 or 30 minutes), then:
 
-The tile start screen is no longer used on phones. It remains only as the Android TV entry point.
+- **Start Game** against the selected bot
+- **Play a Friend** over the local WiFi board
+- **Play in Person** for two players on one phone
+- **Play Bots** for the full bot grid
 
-The play screen is dark too: a ReChess header with Back and Menu, the bot's own line in a speech bubble above the board, and a red and dark green board with the file and rank labels inside the squares. The analysis, puzzle and database screens keep their original look for now.
+**Bots** shows the bot's own line in a speech bubble, its name and rating, and every bot
+in the archive, grouped as the archive groups them. Pick a side, pick a clock, press Play.
 
-## Dictating moves
+The play screen is dark. It has a small header with Back and Menu, the bot bubble, and a
+red and dark green board with the file and rank labels inside the squares.
 
-Enable text move entry in Accessibility preferences. Tap the move field, then
-tap the keyboard microphone and say the starting square followed by the
-destination square, such as “e two e four”.
+## Bot strength
 
-If the keyboard mishears a file letter, say its NATO spelling-alphabet word.
-For example, say “Echo two Echo four” in English or “Echo twee Echo vier” in
-Dutch to enter `e2 e4`. Use the number words for your keyboard’s dictation
-language.
+The archive holds the bots' settings, not the Chess.com engine. Strength is an
+approximation:
 
-| File | A | B | C | D | E | F | G | H |
-|---|---|---|---|---|---|---|---|---|
-| Say | Alfa | Bravo | Charlie | Delta | Echo | Foxtrot | Golf | Hotel |
+- The rating sets the search depth or time, plus a chance to play a random legal move.
+- Weak bots blunder often. Strong bots search longer.
+- Bots with a published opening book follow it first.
 
-## Offline bot opponents
+Two bots do not follow their listed number:
 
-This fork bundles 256 archived bot profiles, so you can play them without a network connection.
-
-- Open **Game settings** or **New game**, then **Choose opponent**. Pick a bot or go back to the generic computer.
-- The bot shows its avatar, name and rating on its side of the board.
-- In Standard games the bot follows its own opening book before the engine searches.
-- The rating sets the search depth or time, plus a chance to play a random legal move. Weak bots blunder often; strong bots search longer.
-
-The archive holds the bots' settings, not the Chess.com engine. Strength and style are approximations, not copies. The opening books come from the archive and hold the first 8 half-moves.
-
-Rebuild the bundled data from the archive with:
-
-```sh
-python3 scripts/prepare-bot-archive.py
-```
-
-## Credits and rights
-
-- **App**: Chess for Android, Copyright (c) Jeroen Carolus, MIT license. Upstream: [jcarolus/android-chess](https://github.com/jcarolus/android-chess).
-- **Bot data**: [chess-bot-archive](https://github.com/customlol/chess-bot-archive) by customlol, MIT license. That project collected the bot profiles, avatars, dialogue and opening books.
-- **Bot names, characters, avatars and dialogue**: property of Chess.com, LLC. This fork uses them in a non-commercial fan project, without permission. Chess.com does not sponsor or endorse this fork.
-- **Opening books**: taken from Chess.com's published engine files through the archive repository.
-- **Trademarks**: "Chess.com", the bot names and the related artwork belong to their owners. Some bots are parodies of real people, and those names belong to those people.
-
-`License.md` covers the app code under the MIT license. It does not grant any rights to the third-party bot data, names, images or dialogue.
-
-## Developer website
-
-[https://jwtc.nl(https://jwtc.nl)
-
-## Demo
-
-[https://youtu.be/oFvqyaLGvq0](https://youtu.be/oFvqyaLGvq0)
-
+- **Mittens** shows the joke rating of 1 but plays at the top setting: longest search, no
+  random moves.
+- **The Mechanical Turk** shows **?** instead of 2500.
 
 ## Install
 
-The store links below install the original app, without the bot opponents. Test builds of this fork are on the [Releases](https://github.com/Bizzerowasnotavailable/ReChess/releases) page.
+1. Download the APK from the releases page.
+2. Allow install from unknown sources when Android asks.
+3. Open the file and install.
 
-| Store | Link |
-|---|---|
-| F-Droid | [https://f-droid.org/packages/jwtc.android.chess/](https://f-droid.org/packages/jwtc.android.chess/) |
+The app id changed from `jwtc.android.chess` to `com.bizzero.rechess`. Builds before
+0.6.0 will stay installed as a separate app. Uninstall the old one after you move your
+games if you do not want both.
 
-### Release builds
+## Build
 
-A release build is signed with the key named in `keystore.properties` in the repository root:
-
-```properties
-storeFile=rechess-release.jks
-storePassword=...
-keyAlias=rechess
-keyPassword=...
-```
-
-Both files stay out of version control. Without `keystore.properties`, the release build falls back to the debug key.
+You need JDK 21, an Android SDK with build tools 36 and NDK 29.0.14033849, and a Rust
+toolchain for the native engine.
 
 ```sh
-./gradlew assembleFossRelease
+./gradlew :app:assembleFossRelease
 ```
 
-The APK lands in `app/build/outputs/apk/foss/release/`.
+Release signing reads `keystore.properties` from the repo root. Without that file the
+build falls back to the debug key.
 
+## Online play
 
-## Roadmap
+Online play (Lichess and FICS) is removed in this fork. The Lichess game screen offered
+**Analyse game** during a live game, which opened the engine. That made cheating easy, so
+the whole online mode is gone. Every game is now offline.
 
-- Address open items in the [feature request list](../../issues)
-- Improve translation coverage and consistency
-- Better screen reader interaction
-- **Contributions welcome** — feel free to open a PR or issue
+## Credits and rights
 
-
-## Support
-
-If you enjoy the app, consider buying me a coffee!
-
-[https://paypal.me/jcaroluschess](https://paypal.me/jcaroluschess)
-
-
-## Linting and formatting
-
-Run from the repository root:
-
-```sh
-./scripts/lint.sh
-./scripts/format.sh
-```
-
-`lint.sh` checks without editing sources and runs every check even if another fails:
-
-- Android Lint defaults for FOSS and Play Store debug variants (errors fail; warnings are reported).
-- Java formatting using google-java-format's AOSP style: four-space block indentation and opening braces on the same line.
-- Checkstyle's `NeedBraces` rule for Java `if`, `else`, `for`, `while`, and `do` bodies, including single statements.
-- Rust formatting using rustfmt defaults, plus default Clippy rules for the entire workspace including test targets. Clippy warnings are not promoted to errors.
-
-All Java sources under `app/src`, including FICS, flavors, and tests, are checked.
-Formatting and brace violations fail the command. Android reports are in
-`app/build/reports/`; brace reports are in `build/reports/checkstyle/`.
-
-`format.sh` rewrites Java and Rust formatting. It does not insert missing Java
-braces; fix those reported by `checkJavaBraces` manually. Existing violations
-are reported without a baseline or exclusions.
-
-Use the same JDK and Android SDK required to build the app, plus Rust with
-`rustup component add rustfmt clippy`. Initial runs need network access to
-download Gradle tooling. Both scripts support `CARGO=/path/to/cargo`.
+- **App**: Chess for Android, Copyright (c) Jeroen Carolus, MIT license.
+  Upstream: [jcarolus/android-chess](https://github.com/jcarolus/android-chess).
+- **Bot data**: [chess-bot-archive](https://github.com/customlol/chess-bot-archive) by
+  customlol, MIT license. That project collected the bot profiles, avatars, dialogue and
+  opening books.
+- **Bot names, characters, avatars and dialogue**: property of Chess.com, LLC. This fork
+  uses them in a non-commercial fan project, without permission. Chess.com does not
+  sponsor or endorse this fork.
+- **Trademarks**: "Chess.com", the bot names and the related artwork belong to their
+  owners. Some bots are parodies of real people, and those names belong to those people.
 
 ## License
 
-MIT — see [License.md](License.md) for details.
+The app code is MIT licensed. See [License.md](License.md).

@@ -64,8 +64,6 @@
     </style>
 
     <style name="ChessTheme" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="chessStartTileBackground">@drawable/start_item_background</item>
-        <item name="chessStartIconBackground">@drawable/start_item_icon_background</item>
         <item name="chessToggleButtonStyle">@style/ChessToggleButton</item>
         <item name="chessButtonStyle">@style/ChessButton</item>
         <item name="chessImageButtonStyle">@style/ChessImageButton</item>
@@ -86,28 +84,6 @@
         <item name="materialAlertDialogTheme">@style/ChessAlertDialogTheme</item>
     </style>
 
-    <style name="ChessStart" parent="Theme.Material3.DayNight">
-        <item name="chessStartTileBackground">@drawable/start_item_background</item>
-        <item name="chessStartIconBackground">@drawable/start_item_icon_background</item>
-        <item name="chessToggleButtonStyle">@style/ChessToggleButton</item>
-        <item name="chessButtonStyle">@style/ChessButton</item>
-        <item name="chessImageButtonStyle">@style/ChessImageButton</item>
-        <item name="android:windowAnimationStyle">@null</item>
-        <item name="colorPrimary">@color/primaryColor</item>
-        <item name="colorPrimaryVariant">@color/primaryVariantColor</item>
-        <item name="colorOnPrimary">@color/primaryTextColor</item>
-        <item name="colorSecondary">@color/secondaryColor</item>
-        <item name="colorSecondaryVariant">@color/secondaryVariantColor</item>
-        <item name="colorOnSecondary">@color/secondaryTextColor</item>
-        <item name="colorSurface">@color/surfaceColor</item>
-        <item name="colorOnSurface">@color/surfaceTextColor</item>
-        <item name="colorControlHighlight">@color/secondaryColor</item>
-        <item name="rippleColor">@color/secondaryColor</item>
-        <item name="actionBarStyle">@style/Widget.MyApp.ActionBar</item>
-        <item name="switchStyle">@style/MySwitchStyle</item>
-        <item name="materialButtonStyle">@style/ChessButton</item>
-        <item name="materialAlertDialogTheme">@style/ChessAlertDialogTheme</item>
-    </style>
 
     <style name="Widget.MyApp.ActionBar" parent="Widget.AppCompat.Light.ActionBar.Solid">
         <item name="background">@color/primaryColor</item>
@@ -147,8 +123,6 @@
         leaves a ghost on every tap.
     -->
     <style name="ChessThemeEink" parent="ChessTheme">
-        <item name="chessStartTileBackground">@drawable/start_item_background_eink</item>
-        <item name="chessStartIconBackground">@android:color/transparent</item>
         <item name="chessToggleButtonStyle">@style/ChessToggleButtonEink</item>
         <item name="materialAlertDialogTheme">@style/ChessAlertDialogThemeEink</item>
         <item name="colorOutline">@color/einkForeground</item>
@@ -179,37 +153,6 @@
         <item name="materialButtonStyle">@style/ChessButtonEink</item>
     </style>
 
-    <style name="ChessStartEink" parent="ChessStart">
-        <item name="chessStartTileBackground">@drawable/start_item_background_eink</item>
-        <item name="chessStartIconBackground">@android:color/transparent</item>
-        <item name="chessToggleButtonStyle">@style/ChessToggleButtonEink</item>
-        <item name="materialAlertDialogTheme">@style/ChessAlertDialogThemeEink</item>
-        <item name="colorOutline">@color/einkForeground</item>
-        <item name="colorOutlineVariant">@color/einkForeground</item>
-        <item name="colorOnSurfaceVariant">@color/einkForeground</item>
-        <item name="colorSurfaceVariant">@color/einkBackground</item>
-        <item name="android:statusBarColor">@color/einkBackground</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:textColorPrimary">@color/einkForeground</item>
-        <item name="android:textColorSecondary">@color/einkForeground</item>
-        <item name="android:textColorHint">@color/einkForeground</item>
-        <item name="switchStyle">@style/MySwitchStyleEink</item>
-        <item name="chessButtonStyle">@style/ChessButtonEink</item>
-        <item name="chessImageButtonStyle">@style/ChessImageButtonEink</item>
-        <item name="colorPrimary">@color/einkForeground</item>
-        <item name="colorPrimaryVariant">@color/einkBackground</item>
-        <item name="colorOnPrimary">@color/einkBackground</item>
-        <item name="colorAccent">@color/einkForeground</item>
-        <item name="colorControlActivated">@color/einkForeground</item>
-        <item name="colorSecondary">@color/einkBackground</item>
-        <item name="colorSecondaryVariant">@color/einkBackground</item>
-        <item name="colorOnSecondary">@color/einkForeground</item>
-        <item name="colorSurface">@color/einkBackground</item>
-        <item name="colorOnSurface">@color/einkForeground</item>
-        <item name="colorControlHighlight">@android:color/transparent</item>
-        <item name="rippleColor">@android:color/transparent</item>
-        <item name="materialButtonStyle">@style/ChessButtonEink</item>
-    </style>
 
     <style name="ChessDialogThemeEink" parent="ChessDialogTheme">
         <item name="chessToggleButtonStyle">@style/ChessToggleButtonEink</item>

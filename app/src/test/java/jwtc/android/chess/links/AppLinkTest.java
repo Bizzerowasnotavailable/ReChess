@@ -23,17 +23,16 @@ public class AppLinkTest {
     }
 
     @Test
-    public void supportsRootSelectionHomeInvitationsAndUserIds() {
+    public void supportsRootSelectionHomeAndInvitations() {
         assertArrayEquals(new int[0], AppLink.parse(AppLink.game("1. e4 *", new int[0])).path);
         assertEquals("home", AppLink.parse(AppLink.HOME).route);
         assertEquals("home", AppLink.parse("https://jwtc.nl/app").route);
         assertEquals("192.168.43.1", AppLink.parse(AppLink.join("192.168.43.1")).content);
-        assertEquals("Chess_User-1", AppLink.parse(AppLink.online("Chess_User-1")).content);
     }
 
     @Test
     public void rejectsForeignOriginsUnknownRoutesAndParameters() {
-        String valid = AppLink.online("alice");
+        String valid = AppLink.join("192.168.43.1");
         for (String url :
                 new String[] {
                     valid.replace("https:", "http:"),
@@ -41,10 +40,9 @@ public class AppLinkTest {
                     valid.replace("jwtc.nl", "jwtc.nl.evil.example"),
                     valid.replace("jwtc.nl", "alice@jwtc.nl"),
                     valid.replace("jwtc.nl", "jwtc.nl:443"),
-                    valid.replace("online", "import"),
+                    valid.replace("join", "import"),
                     valid.replace("#", "?"),
                     valid.replace("v=1", "v=2"),
-                    valid + "&user=bob",
                     valid + "&extra=1",
                     "https://jwtc.nl/app/game/#v=1&pgn=x&path=-1",
                     "https://jwtc.nl/app/game/#v=1&pgn=x&path=99999999999999999999",
@@ -73,8 +71,6 @@ public class AppLinkTest {
                 }) {
             assertThrows(IllegalArgumentException.class, () -> AppLink.join(host));
         }
-        assertThrows(IllegalArgumentException.class, () -> AppLink.online("alice/../../x"));
-        assertThrows(IllegalArgumentException.class, () -> AppLink.online("a\nb"));
     }
 
     @Test

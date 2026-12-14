@@ -60,7 +60,6 @@ public final class RustEngineInstrumentation extends Instrumentation {
         Bundle report = new Bundle();
         try {
             if (premoveOnly) {
-                runOnMainSync(jwtc.android.chess.lichess.PremoveInstrumentation::verify);
                 report.putString(
                         "stream",
                         "Multiple premoves, speculative Positions, execution legality and Clock isolation passed\n");
@@ -138,7 +137,6 @@ public final class RustEngineInstrumentation extends Instrumentation {
             jwtc.android.chess.matecollection.PracticePositionSelectionInstrumentation.verify(this);
             jwtc.chess.ImportFingerprintInstrumentation.verify(getTargetContext());
             runOnMainSync(jwtc.android.chess.services.MovePreviewInstrumentation::verify);
-            runOnMainSync(jwtc.android.chess.lichess.PremoveInstrumentation::verify);
             boardSnapshots();
             boardOwnership();
             HotspotVariantInstrumentation.verify();

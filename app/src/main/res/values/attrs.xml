@@ -26,6 +26,4 @@
 
     <!-- Toggle group children, which need to invert to show selection. -->
     <attr name="chessToggleButtonStyle" format="reference" />
-    <attr name="chessStartTileBackground" format="reference" />
-    <attr name="chessStartIconBackground" format="reference" />
 </resources>

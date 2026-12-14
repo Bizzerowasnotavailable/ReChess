@@ -20,11 +20,6 @@ public final class AppLink {
         this.path = path.clone();
     }
 
-    /** Lichess usernames: 2 to 30 letters, digits, underscores or hyphens. */
-    public static boolean isLichessUsername(String name) {
-        return name != null && name.matches("[A-Za-z0-9_-]{2,30}");
-    }
-
     public static String position(String fen) {
         return build("position", "fen", fen, "");
     }
@@ -45,10 +40,6 @@ public final class AppLink {
 
     public static String join(String ip) {
         return build("join", "host", ip, "");
-    }
-
-    public static String online(String user) {
-        return build("online", "user", user, "");
     }
 
     private static String build(String route, String key, String value, String extra) {
@@ -88,7 +79,7 @@ public final class AppLink {
                 }
                 return new AppLink("home", "", new int[0]);
             }
-            if (route == null || !route.matches("/app/(position|game|join|online)/?")) {
+            if (route == null || !route.matches("/app/(position|game|join)/?")) {
                 throw new IllegalArgumentException("Unknown link route");
             }
             route = route.split("/")[2];
@@ -113,10 +104,7 @@ public final class AppLink {
             if (!"1".equals(values.remove("v"))) {
                 throw new IllegalArgumentException("Unsupported link version");
             }
-            String key =
-                    "position".equals(route)
-                            ? "fen"
-                            : "game".equals(route) ? "pgn" : "join".equals(route) ? "host" : "user";
+            String key = "position".equals(route) ? "fen" : "game".equals(route) ? "pgn" : "host";
             String content = values.remove(key);
             if (content == null || content.trim().isEmpty()) {
                 throw new IllegalArgumentException("Missing link content");
@@ -147,8 +135,6 @@ public final class AppLink {
                         throw new IllegalArgumentException("Invalid IPv4 address");
                     }
                 }
-            } else if ("online".equals(route) && !isLichessUsername(content)) {
-                throw new IllegalArgumentException("Invalid Lichess user ID");
             }
             if (!values.isEmpty()) {
                 throw new IllegalArgumentException("Unexpected link parameter");
