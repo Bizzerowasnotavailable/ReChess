@@ -458,7 +458,8 @@ public abstract class ChessBoardActivity extends BaseActivity implements GameLis
                         final int rootWidth = rootLayout.getWidth();
                         final int rootHeight = rootLayout.getHeight();
                         final int minLandscapeControlsPx = dpToPx(minimalControls ? 200 : 320);
-                        final int minPortraitControlsPx = dpToPx(64);
+                        final int minPortraitControlsPx =
+                                dpToPx(minimalControls ? 64 : minPortraitControlsDp());
 
                         if (rootWidth <= 0 || rootHeight <= 0) {
                             return;
@@ -589,6 +590,11 @@ public abstract class ChessBoardActivity extends BaseActivity implements GameLis
         }
         boardLayoutRoot.requestLayout();
         boardLayoutRoot.invalidate();
+    }
+
+    /** Room the portrait controls need before the board may use the space. */
+    protected int minPortraitControlsDp() {
+        return 64;
     }
 
     private int dpToPx(final int dp) {

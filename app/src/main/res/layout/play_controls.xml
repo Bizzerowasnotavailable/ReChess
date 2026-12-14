@@ -7,6 +7,42 @@
     android:orientation="vertical">
 
     <LinearLayout
+        android:id="@+id/LayoutHistory"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/ccBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/ButtonPrevious"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/button_previous_move_description"
+            android:src="@drawable/ic_chevron_left"
+            app:tint="@color/ccTextDim" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/HistoryRecyclerView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:overScrollMode="never"
+            android:scrollbars="none" />
+
+        <ImageButton
+            android:id="@+id/ButtonNext"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/button_next_move_description"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/ccTextDim" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/LayoutPlayBottomBar"
         android:layout_width="match_parent"
         android:layout_height="58dp"
@@ -166,43 +202,6 @@
                     android:contentDescription="@string/button_menu_description"
                     style="?attr/chessImageButtonStyle" />
 
-            </TableRow>
-        </TableLayout>
-
-        <TableLayout
-            android:id="@+id/LayoutHistory"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:stretchColumns="1">
-
-            <TableRow
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                style="@style/MyRowStyle">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/ButtonPrevious"
-                    app:icon="@drawable/ic_chevron_left"
-                    android:contentDescription="@string/button_previous_move_description"
-                    style="?attr/chessImageButtonStyle" />
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/HistoryRecyclerView"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/control_gap"
-                    android:layout_marginEnd="@dimen/control_gap"
-                    android:orientation="horizontal"
-                    android:scrollbars="horizontal"
-                    android:fadeScrollbars="false"
-                    android:scrollbarAlwaysDrawHorizontalTrack="true" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/ButtonNext"
-                    app:icon="@drawable/ic_chevron_right"
-                    android:contentDescription="@string/button_next_move_description"
-                    style="?attr/chessImageButtonStyle" />
             </TableRow>
         </TableLayout>
 

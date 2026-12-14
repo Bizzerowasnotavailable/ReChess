@@ -28,6 +28,7 @@ public class MoveRecyclerAdapter extends RecyclerView.Adapter<MoveRecyclerAdapte
     private final Context context;
     private List<Node> displayedLine = java.util.Collections.emptyList();
     private int selectedIndex = -1;
+    private boolean chessComStyle;
 
     public interface OnItemClickListener {
         void onMoveItemClick(int position);
@@ -37,6 +38,11 @@ public class MoveRecyclerAdapter extends RecyclerView.Adapter<MoveRecyclerAdapte
         this.context = context;
         this.gameApi = gameApi;
         this.listener = listener;
+    }
+
+    /** Uses the dark match-strip colors and a chip behind the current move. */
+    public void setChessComStyle(boolean enabled) {
+        chessComStyle = enabled;
     }
 
     public void update() {
@@ -65,7 +71,7 @@ public class MoveRecyclerAdapter extends RecyclerView.Adapter<MoveRecyclerAdapte
             item.put(
                     "nr",
                     node.getParent().getTurn() == BoardConstants.WHITE
-                            ? gameApi.getMoveNumber(node) + " "
+                            ? gameApi.getMoveNumber(node) + "."
                             : "");
             item.put("move", sMove);
             item.put("turn", gameApi.getCurrentNode() == node ? "yes" : "no");
@@ -146,16 +152,22 @@ public class MoveRecyclerAdapter extends RecyclerView.Adapter<MoveRecyclerAdapte
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         HashMap<String, String> item = mapMoves.get(position);
 
-        if ("yes".equals(item.get("turn"))) {
-            holder.textViewMove.setPaintFlags(
-                    holder.textViewMove.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
-            holder.textViewMove.setTextColor(ContextCompat.getColor(context, R.color.primaryColor));
+        boolean selected = "yes".equals(item.get("turn"));
+        if (chessComStyle) {
+            holder.textViewNumMove.setTextColor(ContextCompat.getColor(context, R.color.ccTextDim));
+            holder.textViewMove.setTextColor(
+                    ContextCompat.getColor(context, selected ? R.color.ccText : R.color.ccTextDim));
+            holder.textViewMove.setBackgroundResource(selected ? R.drawable.cc_move_chip : 0);
         } else {
             holder.textViewMove.setTextColor(
-                    ContextCompat.getColor(context, R.color.surfaceTextColor));
-            holder.textViewMove.setPaintFlags(
-                    holder.textViewMove.getPaintFlags() & (~Paint.UNDERLINE_TEXT_FLAG));
+                    ContextCompat.getColor(
+                            context, selected ? R.color.primaryColor : R.color.surfaceTextColor));
+            holder.textViewMove.setBackgroundResource(0);
         }
+        holder.textViewMove.setPaintFlags(
+                selected
+                        ? holder.textViewMove.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG
+                        : holder.textViewMove.getPaintFlags() & (~Paint.UNDERLINE_TEXT_FLAG));
         String moveNumber = item.get("nr");
         holder.textViewNumMove.setVisibility(moveNumber.isEmpty() ? View.GONE : View.VISIBLE);
         holder.textViewNumMove.setText(moveNumber);

@@ -198,7 +198,7 @@ public class PlayActivity extends ChessBoardActivity
         topPieces = findViewById(R.id.topPieces);
         bottomPieces = findViewById(R.id.bottomPieces);
 
-        MaterialButton butNext = findViewById(R.id.ButtonNext);
+        View butNext = findViewById(R.id.ButtonNext);
         butNext.setOnClickListener(v -> navigateHistory(() -> gameApi.nextMove()));
         butNext.setOnLongClickListener(
                 v -> {
@@ -209,7 +209,7 @@ public class PlayActivity extends ChessBoardActivity
                     return true;
                 });
 
-        MaterialButton butPrev = findViewById(R.id.ButtonPrevious);
+        View butPrev = findViewById(R.id.ButtonPrevious);
         butPrev.setOnClickListener(v -> navigateHistory(() -> gameApi.undoMove()));
 
         findViewById(R.id.ButtonBottomOptions).setOnClickListener(v -> playMenuDialog.show());
@@ -299,6 +299,7 @@ public class PlayActivity extends ChessBoardActivity
         historyRecyclerView.setLayoutManager(layoutManager);
 
         moveAdapter = new MoveRecyclerAdapter(this, gameApi, this);
+        moveAdapter.setChessComStyle(true);
         historyRecyclerView.setAdapter(moveAdapter);
         historyRecyclerView.setHorizontalScrollBarEnabled(true);
         EinkMode.applyTo(historyRecyclerView);
@@ -324,6 +325,12 @@ public class PlayActivity extends ChessBoardActivity
     @Override
     protected boolean reusesPieceViews() {
         return true;
+    }
+
+    /** The move strip and the match bar need 114dp before the board grows. */
+    @Override
+    protected int minPortraitControlsDp() {
+        return 120;
     }
 
     @Override
@@ -830,7 +837,32 @@ public class PlayActivity extends ChessBoardActivity
 
     protected void updateSeekBar() {
         moveAdapter.update();
-        historyRecyclerView.scrollToPosition(gameApi.getNumBoard() - 1);
+        centerCurrentMove();
+    }
+
+    /** Keeps the current move near the middle of the strip, like a match viewer. */
+    private void centerCurrentMove() {
+        final int position = gameApi.getNumBoard() - 1;
+        historyRecyclerView.post(
+                () -> {
+                    historyRecyclerView.scrollToPosition(position);
+                    historyRecyclerView.post(
+                            () -> {
+                                LinearLayoutManager manager =
+                                        (LinearLayoutManager)
+                                                historyRecyclerView.getLayoutManager();
+                                if (manager == null) {
+                                    return;
+                                }
+                                View move = manager.findViewByPosition(position);
+                                if (move != null) {
+                                    int offset =
+                                            (historyRecyclerView.getWidth() - move.getWidth()) / 2;
+                                    manager.scrollToPositionWithOffset(
+                                            position, Math.max(0, offset));
+                                }
+                            });
+                });
     }
 
     protected void updatePlayers() {

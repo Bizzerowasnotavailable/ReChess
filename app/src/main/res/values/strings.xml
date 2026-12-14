@@ -743,7 +743,7 @@
     <string name="cc_more_title">More</string>
     <string name="cc_more_version">Version %1$s</string>
     <string name="cc_options">Options</string>
-    <string name="cc_abort">Abort</string>
+    <string name="cc_abort">Resign</string>
     <string name="cc_hint">Hint</string>
     <string name="cc_undo">Undo</string>
     <string name="cc_abort_confirm">Resign this game?</string>
