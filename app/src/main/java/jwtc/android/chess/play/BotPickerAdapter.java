@@ -1,9 +1,6 @@
 package jwtc.android.chess.play;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.LruCache;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,11 +8,11 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import jwtc.android.chess.R;
+import jwtc.android.chess.bots.BotAvatars;
 import jwtc.android.chess.bots.BotCatalog;
 import jwtc.android.chess.bots.BotProfile;
 
@@ -32,7 +29,6 @@ class BotPickerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final OnBotClickListener listener;
     private final List<BotProfile> bots;
     private final List<Object> rows = new ArrayList<>();
-    private final LruCache<String, Bitmap> avatars = new LruCache<>(48);
 
     BotPickerAdapter(Context context, OnBotClickListener listener) {
         this.context = context;
@@ -99,27 +95,8 @@ class BotPickerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         botHolder.itemView.setContentDescription(
                 context.getString(R.string.bots_row_description, bot.name, bot.ratingLabel()));
         botHolder.itemView.setOnClickListener(v -> listener.onBotClick(bot));
-        botHolder.avatar.setImageBitmap(avatar(bot));
+        botHolder.avatar.setImageBitmap(BotAvatars.get(context, bot.avatar));
         botHolder.avatar.setVisibility(bot.avatar.isEmpty() ? View.GONE : View.VISIBLE);
-    }
-
-    private Bitmap avatar(BotProfile bot) {
-        if (bot.avatar.isEmpty()) {
-            return null;
-        }
-        Bitmap cached = avatars.get(bot.avatar);
-        if (cached != null) {
-            return cached;
-        }
-        try (InputStream input = context.getAssets().open(bot.avatar)) {
-            Bitmap decoded = BitmapFactory.decodeStream(input);
-            if (decoded != null) {
-                avatars.put(bot.avatar, decoded);
-            }
-            return decoded;
-        } catch (Exception error) {
-            return null;
-        }
     }
 
     private static class HeaderHolder extends RecyclerView.ViewHolder {

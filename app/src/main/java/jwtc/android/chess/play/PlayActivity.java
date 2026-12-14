@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.database.Cursor;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -30,6 +31,7 @@ import java.util.Random;
 import jwtc.android.chess.R;
 import jwtc.android.chess.activities.ChessBoardActivity;
 import jwtc.android.chess.analyze.AnalyzeActivity;
+import jwtc.android.chess.bots.BotAvatars;
 import jwtc.android.chess.bots.BotOpponent;
 import jwtc.android.chess.bots.BotStrength;
 import jwtc.android.chess.constants.PieceSets;
@@ -99,6 +101,8 @@ public class PlayActivity extends ChessBoardActivity
     private ChessPiecesStackView topPieces, capturedWhitePieces;
     private ChessPiecesStackView bottomPieces, capturedBlackPieces;
     private ImageView imageBottomTurn, imageTopTurn, imageTurnWhite, imageTurnBlack;
+    private ImageView imageBotAvatarTop, imageBotAvatarBottom;
+    private ImageView imageBotAvatarWhite, imageBotAvatarBlack;
     private TextView textViewTopPlayer,
             textViewBottomPlayer,
             textViewTopClockTime,
@@ -200,6 +204,8 @@ public class PlayActivity extends ChessBoardActivity
 
         imageBottomTurn = findViewById(R.id.ImageBottomTurn);
         imageTopTurn = findViewById(R.id.ImageTopTurn);
+        imageBotAvatarTop = findViewById(R.id.ImageTopBotAvatar);
+        imageBotAvatarBottom = findViewById(R.id.ImageBottomBotAvatar);
         spinnerTop = findViewById(R.id.SpinnerTopTurn);
         spinnerBottom = findViewById(R.id.SpinnerBottomTurn);
         View.OnClickListener playEngine =
@@ -224,6 +230,8 @@ public class PlayActivity extends ChessBoardActivity
         imageTurnBlack = imageTopTurn;
         textViewWhitePlayer = textViewBottomPlayer;
         textViewBlackPlayer = textViewTopPlayer;
+        imageBotAvatarWhite = imageBotAvatarBottom;
+        imageBotAvatarBlack = imageBotAvatarTop;
         textViewWhiteClockTIme = textViewBottomClockTime;
         textViewBlackClockTime = textViewTopClockTime;
         capturedBlackPieces = bottomPieces;
@@ -729,12 +737,28 @@ public class PlayActivity extends ChessBoardActivity
     protected void updatePlayers() {
         updatePlayerView(textViewWhitePlayer, gameApi.getWhite());
         updatePlayerView(textViewBlackPlayer, gameApi.getBlack());
-        if (vsCPU && botOpponent != null) {
-            TextView view =
-                    myTurn == BoardConstants.WHITE ? textViewBlackPlayer : textViewWhitePlayer;
-            view.setText(botOpponent.displayName());
-            view.setVisibility(View.VISIBLE);
+        updateBotPlayer();
+    }
+
+    /** Shows the bot's name, rating and avatar on its side of the board. */
+    private void updateBotPlayer() {
+        if (imageBotAvatarWhite == null || imageBotAvatarBlack == null) {
+            return;
         }
+        boolean botIsBlack = myTurn == BoardConstants.WHITE;
+        ImageView botAvatar = botIsBlack ? imageBotAvatarBlack : imageBotAvatarWhite;
+        ImageView otherAvatar = botIsBlack ? imageBotAvatarWhite : imageBotAvatarBlack;
+        otherAvatar.setVisibility(View.GONE);
+        if (!vsCPU || botOpponent == null) {
+            botAvatar.setVisibility(View.GONE);
+            return;
+        }
+        TextView view = botIsBlack ? textViewBlackPlayer : textViewWhitePlayer;
+        view.setText(botOpponent.displayName());
+        view.setVisibility(View.VISIBLE);
+        Drawable avatar = BotAvatars.round(this, botOpponent.profile().avatar);
+        botAvatar.setImageDrawable(avatar);
+        botAvatar.setVisibility(avatar == null ? View.GONE : View.VISIBLE);
     }
 
     private void updatePlayerView(TextView view, String name) {
@@ -1132,6 +1156,8 @@ public class PlayActivity extends ChessBoardActivity
         imageTurnBlack = isRotated ? imageBottomTurn : imageTopTurn;
         textViewWhitePlayer = isRotated ? textViewTopPlayer : textViewBottomPlayer;
         textViewBlackPlayer = isRotated ? textViewBottomPlayer : textViewTopPlayer;
+        imageBotAvatarWhite = isRotated ? imageBotAvatarTop : imageBotAvatarBottom;
+        imageBotAvatarBlack = isRotated ? imageBotAvatarBottom : imageBotAvatarTop;
         textViewWhiteClockTIme = isRotated ? textViewTopClockTime : textViewBottomClockTime;
         textViewBlackClockTime = isRotated ? textViewBottomClockTime : textViewTopClockTime;
         capturedBlackPieces = isRotated ? topPieces : bottomPieces;

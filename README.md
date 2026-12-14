@@ -39,7 +39,7 @@ language.
 This fork bundles 256 archived bot profiles, so you can play them without a network connection.
 
 - Open **Game settings** or **New game**, then **Choose opponent**. Pick a bot or go back to the generic computer.
-- The bot shows its name and rating on its side of the board.
+- The bot shows its avatar, name and rating on its side of the board.
 - In Standard games the bot follows its own opening book before the engine searches.
 - The rating sets the search depth or time, plus a chance to play a random legal move. Weak bots blunder often; strong bots search longer.
 
